@@ -1,0 +1,8 @@
+{
+  "name": "groupplan",
+  "version": "0.1.0",
+  "description": "GroupPlan MVP slice: create an outing, join by link, submit preferences, organiser sees who responded.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

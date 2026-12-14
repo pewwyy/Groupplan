@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GroupPlan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #16222e;
+  --muted: #5b6b78;
+  --paper: #eef3f1;
+  --surface: #ffffff;
+  --line: #d3ddd9;
+  --accent: #0f766e;
+  --accent-dark: #0b5a54;
+  --wait: #f4b942;
+  --danger: #b42318;
+  --font: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1rem/1.5 var(--font);
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+main { max-width: 30rem; margin: 0 auto; padding: 1.25rem 1.1rem 4rem; }
+.brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; margin: 0 0 1.5rem; }
+.brand a { color: inherit; text-decoration: none; }
+h1 { font-size: 2.1rem; line-height: 1.08; letter-spacing: -0.03em; font-weight: 800; margin: 0 0 .5rem; }
+h2 { font-size: 1.15rem; margin: 0 0 .75rem; font-weight: 600; }
+p { margin: 0 0 1rem; }
+.lead { color: var(--muted); font-size: 1.05rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem; margin: 0 0 1rem; }
+label, .label { display: block; font-weight: 600; margin: 0 0 .3rem; font-size: .95rem; }
+.hint { color: var(--muted); font-size: .85rem; margin: .25rem 0 0; font-weight: 400; }
+.field { margin: 0 0 1.1rem; }
+input[type=text], input[type=number], input[type=date], select {
+  width: 100%; font: inherit; color: inherit; background: #fff;
+  border: 1.5px solid var(--line); border-radius: 10px; padding: .7rem .8rem; min-height: 2.9rem;
+}
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+button {
+  font: inherit; font-weight: 600; cursor: pointer; min-height: 2.9rem;
+  border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  padding: .65rem 1.3rem;
+}
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover { background: var(--accent-dark); }
+button.block { width: 100%; }
+button.small { min-height: 2.4rem; padding: .35rem .9rem; font-size: .9rem; }
+button:disabled { opacity: .6; cursor: default; }
+.row { display: flex; gap: .6rem; align-items: center; }
+.row > * { flex: 1; }
+.row > button { flex: 0 0 auto; }
+.stack > * + * { margin-top: .75rem; }
+.divider { text-align: center; color: var(--muted); margin: 1.1rem 0; font-size: .9rem; }
+.error { background: #fdecea; color: var(--danger); border: 1px solid #f3b8b2; border-radius: 10px; padding: .7rem .9rem; margin: 0 0 1rem; font-weight: 600; font-size: .95rem; }
+.code { font-weight: 800; font-size: 1.8rem; letter-spacing: .18em; }
+.invite { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.linkline { word-break: break-all; color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+.progress { font-size: 2.4rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+.progress small { font-size: 1rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.bar { height: 8px; border-radius: 99px; background: var(--line); margin: .7rem 0 1rem; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); transition: width .4s ease; }
+ul.members { list-style: none; margin: 0; padding: 0; }
+ul.members li { display: flex; justify-content: space-between; align-items: center; padding: .65rem 0; border-top: 1px solid var(--line); }
+ul.members li:first-child { border-top: 0; }
+.tag { font-size: .8rem; color: var(--muted); margin-left: .4rem; }
+.status { font-weight: 600; font-size: .9rem; display: inline-flex; align-items: center; gap: .4rem; }
+.status::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--wait); }
+.status.done::before { background: var(--accent); }
+.checks { display: grid; gap: .5rem; }
+.check { display: flex; align-items: center; gap: .6rem; border: 1.5px solid var(--line); border-radius: 10px; padding: .6rem .8rem; min-height: 2.9rem; font-weight: 400; margin: 0; cursor: pointer; }
+.check input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+.rate { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; align-items: center; margin-bottom: .6rem; }
+.rate span { font-weight: 600; text-transform: capitalize; }
+.summary dt { color: var(--muted); font-size: .85rem; margin-top: .6rem; }
+.summary dd { margin: 0; font-weight: 600; }
+.win-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: .5rem; margin-bottom: .5rem; }
+.win-row button { padding: .35rem .8rem; }
+.center { text-align: center; }
+.toast { position: fixed; left: 50%; bottom: calc(1.2rem + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: #fff; padding: .6rem 1.1rem; border-radius: 999px; font-weight: 600; font-size: .9rem; }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand"><a href="#/">GroupPlan</a></p>
+  <div id="app" aria-live="polite"></div>
+</main>
+<script>
+"use strict";
+
+// ---------- constants (keep in sync with server.js) ----------
+const CATEGORIES = ["food", "outdoors", "games", "arts", "sports"];
+const SLOTS = ["Morning", "Afternoon", "Evening"];
+const TRAVEL = [[0, "Any"], [15, "15 min"], [30, "30 min"], [45, "45 min"], [60, "60 min"]];
+const RATING_LABELS = { 5: "Love it", 4: "Like it", 3: "Okay", 2: "Not keen", 1: "Dislike" };
+// Starter list of Singapore areas. Replace with your real MRT station list later.
+const AREAS = ["Ang Mo Kio", "Bedok", "Bishan", "Bugis", "Buona Vista", "Choa Chu Kang", "City Hall", "Clementi",
+  "Dhoby Ghaut", "Harbourfront", "Hougang", "Jurong East", "Orchard", "Paya Lebar", "Punggol", "Queenstown",
+  "Sengkang", "Serangoon", "Tampines", "Tanjong Pagar", "Toa Payoh", "Woodlands", "Yishun"];
+
+const app = document.getElementById("app");
+let pollTimer = null;
+
+// ---------- helpers ----------
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+async function api(method, url, body) {
+  let res;
+  try {
+    res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  } catch {
+    throw new Error("Can't reach the server. Check your connection and try again.");
+  }
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || "Something went wrong. Try again.");
+  return data;
+}
+
+const mem = {
+  get(code) { try { return localStorage.getItem("gp:" + code); } catch { return null; } },
+  set(code, id) { try { localStorage.setItem("gp:" + code, id); } catch { /* private mode */ } },
+};
+
+function fmtWindow(w) {
+  const d = new Date(w.date + "T00:00:00");
+  return d.toLocaleDateString("en-SG", { weekday: "short", day: "numeric", month: "short" }) + ", " + w.slot.toLowerCase();
+}
+
+function showError(el, msg) {
+  el.innerHTML = msg ? `<div class="error" role="alert">${esc(msg)}</div>` : "";
+}
+
+function toast(msg) {
+  const t = document.createElement("div");
+  t.className = "toast"; t.textContent = msg; t.setAttribute("role", "status");
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 1800);
+}
+
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast("Copied"); }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("Copied"); } catch { toast("Press and hold to copy"); }
+    ta.remove();
+  }
+}
+
+// ---------- routing ----------
+function route() {
+  clearInterval(pollTimer);
+  const m = location.hash.match(/^#\/o\/([A-Za-z0-9]+)/);
+  if (m) return renderOuting(m[1].toUpperCase());
+  renderHome();
+}
+window.addEventListener("hashchange", route);
+route();
+
+// ---------- Home ----------
+function renderHome() {
+  app.innerHTML = `
+    <h1>Pick an outing without the group-chat marathon.</h1>
+    <p class="lead">Everyone shares their budget, free time, and preferences once.</p>
+    <button class="primary block" id="create">Create an outing</button>
+    <p class="divider">or join a friend's outing</p>
+    <form id="joinForm" class="card" novalidate>
+      <div id="err"></div>
+      <div class="field" style="margin-bottom:.8rem">
+        <label for="code">Group code</label>
+        <input id="code" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="e.g. K7M2Q">
+      </div>
+      <button class="block" type="submit">Join outing</button>
+    </form>`;
+  document.getElementById("create").onclick = () => renderCreate();
+  document.getElementById("joinForm").onsubmit = (e) => {
+    e.preventDefault();
+    const code = document.getElementById("code").value.trim().toUpperCase();
+    if (!/^[A-Z0-9]{5}$/.test(code)) return showError(document.getElementById("err"), "Enter the 5-character code your friend shared.");
+    location.hash = "#/o/" + code;
+  };
+}
+
+// ---------- Create outing ----------
+function renderCreate() {
+  const windows = [{ date: "", slot: "Afternoon" }];
+  app.innerHTML = `
+    <h1>New outing</h1>
+    <form id="f" class="card" novalidate>
+      <div id="err"></div>
+      <div class="field"><label for="name">Outing name</label>
+        <input id="name" type="text" maxlength="60" placeholder="Saturday catch-up" autocomplete="off"></div>
+      <div class="field"><label for="organiser">Your display name</label>
+        <input id="organiser" type="text" maxlength="30" autocomplete="given-name"></div>
+      <div class="field"><label for="area">Area</label>
+        <input id="area" type="text" maxlength="60" value="Singapore">
+        <p class="hint">Prototype activities cover Singapore.</p></div>
+      <div class="field"><span class="label">Possible dates and times</span>
+        <div id="wins"></div>
+        <button type="button" class="small" id="addWin">Add another</button>
+        <p class="hint">Friends will pick the ones they can make.</p></div>
+      <button class="primary block" type="submit">Create outing</button>
+    </form>`;
+  const wins = document.getElementById("wins");
+  const drawWins = () => {
+    wins.innerHTML = windows.map((w, i) => `
+      <div class="win-row">
+        <input type="date" aria-label="Date ${i + 1}" data-i="${i}" data-k="date" value="${esc(w.date)}">
+        <select aria-label="Time of day ${i + 1}" data-i="${i}" data-k="slot">
+          ${SLOTS.map((s) => `<option${s === w.slot ? " selected" : ""}>${s}</option>`).join("")}
+        </select>
+        ${windows.length > 1 ? `<button type="button" class="small" data-rm="${i}" aria-label="Remove time ${i + 1}">Remove</button>` : "<span></span>"}
+      </div>`).join("");
+  };
+  drawWins();
+  wins.addEventListener("input", (e) => { const t = e.target; if (t.dataset.i) windows[t.dataset.i][t.dataset.k] = t.value; });
+  wins.addEventListener("click", (e) => { const i = e.target.dataset.rm; if (i !== undefined) { windows.splice(+i, 1); drawWins(); } });
+  document.getElementById("addWin").onclick = () => { if (windows.length < 6) { windows.push({ date: "", slot: "Afternoon" }); drawWins(); } };
+
+  document.getElementById("f").onsubmit = async (e) => {
+    e.preventDefault();
+    const err = document.getElementById("err");
+    const btn = e.target.querySelector("button[type=submit]");
+    showError(err, "");
+    if (windows.some((w) => !w.date)) return showError(err, "Pick a date for every time window, or remove the empty ones.");
+    btn.disabled = true;
+    try {
+      const r = await api("POST", "/api/outings", {
+        name: document.getElementById("name").value,
+        organiser: document.getElementById("organiser").value,
+        area: document.getElementById("area").value,
+        windows,
+      });
+      mem.set(r.code, r.memberId);
+      location.hash = "#/o/" + r.code;
+    } catch (ex) { showError(err, ex.message); btn.disabled = false; }
+  };
+}
+
+// ---------- Outing page (join + lobby + preferences) ----------
+async function renderOuting(code) {
+  app.innerHTML = `<p class="lead">Loading…</p>`;
+  let outing;
+  try { outing = await api("GET", `/api/outings/${code}?me=${encodeURIComponent(mem.get(code) || "")}`); }
+  catch (ex) {
+    app.innerHTML = `<h1>Outing not found</h1><div class="error" role="alert">${esc(ex.message)}</div><button class="block" onclick="location.hash='#/'">Back to home</button>`;
+    return;
+  }
+  if (!outing.you) return renderJoin(outing);
+  renderLobby(outing);
+}
+
+function renderJoin(outing) {
+  app.innerHTML = `
+    <h1>${esc(outing.name)}</h1>
+    <p class="lead">${esc(outing.members[0].name)} invited you. ${outing.members.length} ${outing.members.length === 1 ? "person has" : "people have"} joined so far.</p>
+    <form id="f" class="card" novalidate>
+      <div id="err"></div>
+      <div class="field"><label for="name">Your display name</label>
+        <input id="name" type="text" maxlength="30" autocomplete="given-name"></div>
+      <button class="primary block" type="submit">Join outing</button>
+    </form>`;
+  document.getElementById("f").onsubmit = async (e) => {
+    e.preventDefault();
+    const err = document.getElementById("err");
+    const btn = e.target.querySelector("button[type=submit]");
+    showError(err, ""); btn.disabled = true;
+    try {
+      const r = await api("POST", `/api/outings/${outing.code}/join`, { name: document.getElementById("name").value });
+      mem.set(outing.code, r.memberId);
+      renderOuting(outing.code);
+    } catch (ex) { showError(err, ex.message); btn.disabled = false; }
+  };
+}
+
+function membersHtml(outing) {
+  const done = outing.members.filter((m) => m.submitted).length;
+  const total = outing.members.length;
+  const pct = Math.round((done / total) * 100);
+  return `
+    <div class="progress">${done}<small> of ${total} responded</small></div>
+    <div class="bar" role="progressbar" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${total}"><i style="width:${pct}%"></i></div>
+    <ul class="members">
+      ${outing.members.map((m) => `
+        <li><span>${esc(m.name)}${m.isOrganiser ? '<span class="tag">organiser</span>' : ""}</span>
+        <span class="status ${m.submitted ? "done" : ""}">${m.submitted ? "Responded" : "Waiting"}</span></li>`).join("")}
+    </ul>`;
+}
+
+function renderLobby(outing) {
+  const link = location.origin + "/#/o/" + outing.code;
+  const isOrg = outing.you.isOrganiser;
+  app.innerHTML = `
+    <h1>${esc(outing.name)}</h1>
+    <p class="lead">${esc(outing.area)}. You are in as ${esc(outing.you.name)}.</p>
+
+    <section class="card" aria-labelledby="inv">
+      <h2 id="inv">${isOrg ? "Invite your friends" : "Invitation link"}</h2>
+      <div class="invite">
+        <div class="code" aria-label="Group code">${esc(outing.code)}</div>
+        <button class="small" id="copyLink">Copy link</button>
+      </div>
+      <div class="linkline">${esc(link)}</div>
+    </section>
+
+    <section class="card" aria-labelledby="who">
+      <h2 id="who">${isOrg ? "Who has responded" : "Who's in"}</h2>
+      <div id="members">${membersHtml(outing)}</div>
+    </section>
+
+    <section class="card" id="prefsCard" aria-labelledby="pf"></section>`;
+  document.getElementById("copyLink").onclick = () => copy(link);
+
+  let state = outing;
+  const prefsCard = document.getElementById("prefsCard");
+  const drawPrefs = (editing) => {
+    if (state.you.preferences && !editing) {
+      prefsCard.innerHTML = prefsSummary(state, () => drawPrefs(true));
+      document.getElementById("editPrefs").onclick = () => drawPrefs(true);
+    } else {
+      prefsCard.innerHTML = prefsForm(state);
+      wirePrefsForm(state, (updated) => { state = updated; refreshMembers(); drawPrefs(false); toast("Preferences saved"); }, !!state.you.preferences && (() => drawPrefs(false)));
+    }
+  };
+  const refreshMembers = () => { document.getElementById("members").innerHTML = membersHtml(state); };
+  drawPrefs(false);
+
+  // Poll so the organiser sees responses arrive. Only the member list is redrawn,
+  // so nobody loses what they're typing.
+  pollTimer = setInterval(async () => {
+    try {
+      const fresh = await api("GET", `/api/outings/${outing.code}?me=${encodeURIComponent(mem.get(outing.code) || "")}`);
+      state = { ...state, members: fresh.members };
+      refreshMembers();
+    } catch { /* ignore transient errors */ }
+  }, 3000);
+}
+
+// ---------- Preferences ----------
+function prefsSummary(outing, _edit) {
+  const p = outing.you.preferences;
+  const wins = outing.windows.filter((w) => p.availability.includes(w.id)).map(fmtWindow);
+  const travel = TRAVEL.find((t) => t[0] === p.maxTravel)[1];
+  return `
+    <h2 id="pf">Your preferences</h2>
+    <p>Saved. Only you can see these details. Others just see that you've responded.</p>
+    <dl class="summary">
+      <dt>Budget per person</dt><dd>$${esc(p.budget)}</dd>
+      <dt>Available</dt><dd>${wins.map(esc).join("<br>")}</dd>
+      <dt>Starting from</dt><dd>${esc(p.startArea)}, travel limit: ${esc(travel)}</dd>
+      <dt>Activities</dt><dd>${CATEGORIES.map((c) => `${cap(c)}: ${RATING_LABELS[p.ratings[c]].toLowerCase()}`).join("<br>")}</dd>
+      ${p.exclusions.length ? `<dt>Can't do</dt><dd>${p.exclusions.map(cap).join(", ")}</dd>` : ""}
+    </dl>
+    <button class="block" id="editPrefs">Edit preferences</button>`;
+}
+
+function prefsForm(outing) {
+  const p = outing.you.preferences || { budget: "", availability: [], startArea: "", maxTravel: 0, ratings: {}, exclusions: [] };
+  return `
+    <h2 id="pf">${outing.you.preferences ? "Edit your preferences" : "Your preferences"}</h2>
+    <p class="hint" style="margin-bottom:1rem">Only you can see these. Other members just see that you've responded.</p>
+    <form id="pForm" novalidate>
+      <div id="perr"></div>
+      <div class="field"><label for="budget">Budget per person (SGD)</label>
+        <input id="budget" type="number" inputmode="decimal" min="0" max="1000" step="1" value="${esc(p.budget)}">
+        <p class="hint">Your firm maximum for activities and food. Transport is not included.</p></div>
+
+      <div class="field"><span class="label">When can you make it?</span>
+        <div class="checks">
+          ${outing.windows.map((w) => `<label class="check"><input type="checkbox" name="avail" value="${w.id}"${p.availability.includes(w.id) ? " checked" : ""}>${esc(fmtWindow(w))}</label>`).join("")}
+        </div></div>
+
+      <div class="field"><label for="area">Where will you start from?</label>
+        <select id="area"><option value="">Choose an area</option>
+          ${AREAS.map((a) => `<option${a === p.startArea ? " selected" : ""}>${a}</option>`).join("")}
+        </select></div>
+
+      <div class="field"><label for="travel">Longest trip you'll take</label>
+        <select id="travel">${TRAVEL.map(([v, l]) => `<option value="${v}"${v === p.maxTravel ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+
+      <div class="field"><span class="label">How do you feel about each activity type?</span>
+        ${CATEGORIES.map((c) => `
+          <div class="rate"><span>${c}</span>
+            <select aria-label="${cap(c)}" data-cat="${c}">
+              ${[5, 4, 3, 2, 1].map((n) => `<option value="${n}"${(p.ratings[c] || 3) === n ? " selected" : ""}>${RATING_LABELS[n]}</option>`).join("")}
+            </select></div>`).join("")}
+      </div>
+
+      <div class="field"><span class="label">Anything you can't do at all?</span>
+        <div class="checks">
+          ${CATEGORIES.map((c) => `<label class="check"><input type="checkbox" name="excl" value="${c}"${p.exclusions.includes(c) ? " checked" : ""}>${cap(c)}</label>`).join("")}
+        </div>
+        <p class="hint">A firm exclusion removes that type from the options. Use the ratings above for things you'd just rather skip.</p></div>
+
+      <button class="primary block" type="submit">Save preferences</button>
+      ${outing.you.preferences ? `<button type="button" class="block" id="cancelEdit" style="margin-top:.6rem">Cancel</button>` : ""}
+    </form>`;
+}
+
+function wirePrefsForm(outing, onSaved, onCancel) {
+  const form = document.getElementById("pForm");
+  if (onCancel) document.getElementById("cancelEdit").onclick = onCancel;
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const err = document.getElementById("perr");
+    const btn = form.querySelector("button[type=submit]");
+    showError(err, "");
+    const ratings = {};
+    form.querySelectorAll("[data-cat]").forEach((s) => (ratings[s.dataset.cat] = +s.value));
+    const prefs = {
+      budget: document.getElementById("budget").value,
+      availability: [...form.querySelectorAll("[name=avail]:checked")].map((c) => c.value),
+      startArea: document.getElementById("area").value,
+      maxTravel: +document.getElementById("travel").value,
+      ratings,
+      exclusions: [...form.querySelectorAll("[name=excl]:checked")].map((c) => c.value),
+    };
+    if (prefs.budget === "") { showError(err, "Enter your budget per person."); return; }
+    btn.disabled = true;
+    try {
+      const updated = await api("PUT", `/api/outings/${outing.code}/preferences`, { memberId: mem.get(outing.code), preferences: prefs });
+      onSaved(updated);
+    } catch (ex) { showError(err, ex.message); btn.disabled = false; err.scrollIntoView({ block: "center" }); }
+  };
+}
+</script>
+</body>
+</html>

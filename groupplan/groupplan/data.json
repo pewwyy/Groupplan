@@ -1,0 +1,94 @@
+{
+  "outings": {
+    "LASKK": {
+      "code": "LASKK",
+      "name": "hii",
+      "area": "Singapore",
+      "windows": [
+        {
+          "id": "w1",
+          "date": "2026-12-15",
+          "slot": "Evening"
+        },
+        {
+          "id": "w2",
+          "date": "2026-12-16",
+          "slot": "Evening"
+        }
+      ],
+      "createdAt": 1797254224113,
+      "members": [
+        {
+          "id": "12d4d01522da5f3358563233",
+          "name": "jas",
+          "isOrganiser": true,
+          "preferences": {
+            "budget": 30,
+            "availability": [
+              "w1"
+            ],
+            "startArea": "Clementi",
+            "maxTravel": 45,
+            "ratings": {
+              "food": 5,
+              "outdoors": 3,
+              "games": 5,
+              "arts": 2,
+              "sports": 2
+            },
+            "exclusions": [
+              "sports"
+            ],
+            "updatedAt": 1797254352495
+          }
+        },
+        {
+          "id": "7e769756623697431830819e",
+          "name": "sub",
+          "isOrganiser": false,
+          "preferences": {
+            "budget": 5,
+            "availability": [
+              "w1"
+            ],
+            "startArea": "Jurong East",
+            "maxTravel": 30,
+            "ratings": {
+              "food": 5,
+              "outdoors": 4,
+              "games": 3,
+              "arts": 4,
+              "sports": 4
+            },
+            "exclusions": [
+              "sports"
+            ],
+            "updatedAt": 1797254447288
+          }
+        },
+        {
+          "id": "bd3ee63aa4a0224bd059fd16",
+          "name": "zxxx",
+          "isOrganiser": false,
+          "preferences": {
+            "budget": 20,
+            "availability": [
+              "w2"
+            ],
+            "startArea": "Serangoon",
+            "maxTravel": 45,
+            "ratings": {
+              "food": 5,
+              "outdoors": 5,
+              "games": 4,
+              "arts": 3,
+              "sports": 2
+            },
+            "exclusions": [],
+            "updatedAt": 1797254438046
+          }
+        }
+      ]
+    }
+  }
+}
