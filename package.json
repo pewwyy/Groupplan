@@ -1,0 +1,8 @@
+{
+  "name": "groupplan",
+  "version": "0.7.0",
+  "private": true,
+  "description": "Group outings with hourly availability, web discovery and fair ranking",
+  "scripts": {"start": "node server.js", "test": "node --test test/*.test.js"},
+  "engines": {"node": ">=22"}
+}
