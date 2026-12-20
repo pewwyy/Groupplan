@@ -1,0 +1,2647 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>GroupPlan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #24153e;
+        --muted: #665c76;
+        --paper: #faf7ff;
+        --surface: #ffffff;
+        --line: #e4dcef;
+        --accent: #6d28d9;
+        --accent-dark: #4c1d95;
+        --wait: #f4b942;
+        --danger: #b42318;
+        --font: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(ellipse at top right, #ffedd5 0, transparent 36rem),
+          radial-gradient(ellipse at top left, #ede9fe 0, transparent 40rem), var(--paper);
+        color: var(--ink);
+        font: 400 1rem/1.5 var(--font);
+        padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+      }
+      main {
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: 1.25rem 1.1rem 4rem;
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 1.05rem;
+        letter-spacing: -0.01em;
+        margin: 0 0 1.5rem;
+      }
+      .brand a {
+        color: inherit;
+        text-decoration: none;
+      }
+      h1 {
+        font-size: 2.1rem;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        font-weight: 800;
+        margin: 0 0 0.5rem;
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin: 0 0 0.75rem;
+        font-weight: 600;
+      }
+      p {
+        margin: 0 0 1rem;
+      }
+      .lead {
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 1.1rem;
+        margin: 0 0 1rem;
+      }
+      label,
+      .label {
+        display: block;
+        font-weight: 600;
+        margin: 0 0 0.3rem;
+        font-size: 0.95rem;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin: 0.25rem 0 0;
+        font-weight: 400;
+      }
+      .field {
+        margin: 0 0 1.1rem;
+      }
+      input[type="text"],
+      input[type="number"],
+      input[type="date"],
+      select,
+      textarea {
+        width: 100%;
+        font: inherit;
+        color: inherit;
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 0.7rem 0.8rem;
+        min-height: 2.9rem;
+      }
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible,
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      button {
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        min-height: 2.9rem;
+        border-radius: 999px;
+        border: 1.5px solid var(--ink);
+        background: transparent;
+        color: var(--ink);
+        padding: 0.65rem 1.3rem;
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      button.primary:hover {
+        background: var(--accent-dark);
+      }
+      button.block {
+        width: 100%;
+      }
+      button.small {
+        min-height: 2.4rem;
+        padding: 0.35rem 0.9rem;
+        font-size: 0.9rem;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+      .row {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+      }
+      .row > * {
+        flex: 1;
+      }
+      .row > button {
+        flex: 0 0 auto;
+      }
+      .stack > * + * {
+        margin-top: 0.75rem;
+      }
+      .divider {
+        text-align: center;
+        color: var(--muted);
+        margin: 1.1rem 0;
+        font-size: 0.9rem;
+      }
+      .error {
+        background: #fdecea;
+        color: var(--danger);
+        border: 1px solid #f3b8b2;
+        border-radius: 10px;
+        padding: 0.7rem 0.9rem;
+        margin: 0 0 1rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      .code {
+        font-weight: 800;
+        font-size: 1.8rem;
+        letter-spacing: 0.18em;
+      }
+      .invite {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .linkline {
+        word-break: break-all;
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-top: 0.5rem;
+      }
+      .progress {
+        font-size: 2.4rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .progress small {
+        font-size: 1rem;
+        font-weight: 400;
+        color: var(--muted);
+        letter-spacing: 0;
+      }
+      .bar {
+        height: 8px;
+        border-radius: 99px;
+        background: var(--line);
+        margin: 0.7rem 0 1rem;
+        overflow: hidden;
+      }
+      .bar > i {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+        transition: width 0.4s ease;
+      }
+      ul.members {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      ul.members li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.65rem 0;
+        border-top: 1px solid var(--line);
+      }
+      ul.members li:first-child {
+        border-top: 0;
+      }
+      .tag {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-left: 0.4rem;
+      }
+      .status {
+        font-weight: 600;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .status::before {
+        content: "";
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 50%;
+        background: var(--wait);
+      }
+      .status.done::before {
+        background: var(--accent);
+      }
+      .checks {
+        display: grid;
+        gap: 0.5rem;
+      }
+      .check {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 0.6rem 0.8rem;
+        min-height: 2.9rem;
+        font-weight: 400;
+        margin: 0;
+        cursor: pointer;
+      }
+      .check input {
+        width: 1.2rem;
+        height: 1.2rem;
+        accent-color: var(--accent);
+      }
+      .rate {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+        align-items: center;
+        margin-bottom: 0.6rem;
+      }
+      .rate span {
+        font-weight: 600;
+        text-transform: capitalize;
+      }
+      .summary dt {
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin-top: 0.6rem;
+      }
+      .summary dd {
+        margin: 0;
+        font-weight: 600;
+      }
+      .win-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .win-row button {
+        padding: 0.35rem 0.8rem;
+      }
+      .center {
+        text-align: center;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(1.2rem + env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        background: var(--ink);
+        color: #fff;
+        padding: 0.6rem 1.1rem;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .notice {
+        background: #fff6e0;
+        border: 1px solid #f0d38a;
+        border-radius: 10px;
+        padding: 0.7rem 0.9rem;
+        margin: 0 0 1rem;
+        font-size: 0.95rem;
+      }
+      .card.warn {
+        border-color: #f0d38a;
+        background: #fffdf6;
+      }
+      .option h2 {
+        margin-bottom: 0.2rem;
+        font-size: 1.25rem;
+        letter-spacing: -0.01em;
+      }
+      .chip {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: capitalize;
+        background: #e3efec;
+        color: var(--accent-dark);
+        border-radius: 99px;
+        padding: 0.1rem 0.6rem;
+        margin-bottom: 0.5rem;
+      }
+      .facts {
+        list-style: none;
+        padding: 0;
+        margin: 0.5rem 0 0.8rem;
+      }
+      .facts li {
+        padding: 0.2rem 0;
+      }
+      .facts b {
+        font-weight: 600;
+      }
+      .fit {
+        font-weight: 600;
+        color: var(--accent-dark);
+        margin: 0 0 0.2rem;
+      }
+      .btn-vote[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .plan {
+        border: 2px solid var(--accent);
+      }
+      .plan .kicker {
+        color: var(--accent-dark);
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        margin: 0 0 0.3rem;
+      }
+      .results {
+        list-style: none;
+        padding: 0;
+        margin: 0.5rem 0 0;
+      }
+      .results li {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.4rem 0;
+        border-top: 1px solid var(--line);
+        font-size: 0.95rem;
+      }
+      a.link {
+        color: var(--accent-dark);
+        font-weight: 600;
+      }
+      .estimate {
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .gridwrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 0 -0.2rem;
+        padding: 0.2rem;
+      }
+      .agrid {
+        display: grid;
+        gap: 5px;
+        min-width: max-content;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      .agrid .colh {
+        text-align: center;
+        font-size: 0.78rem;
+        line-height: 1.2;
+        font-weight: 600;
+        padding: 0.1rem 0 0.25rem;
+        min-width: 3.6rem;
+      }
+      .agrid .colh span {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .agrid .rowh {
+        font-size: 0.8rem;
+        font-weight: 600;
+        align-self: center;
+        padding-right: 0.4rem;
+      }
+      .agrid .rowh span {
+        display: block;
+        font-weight: 400;
+        color: var(--muted);
+        font-size: 0.72rem;
+      }
+      .cell {
+        min-height: 2.9rem;
+        border-radius: 8px;
+        border: 1.5px solid var(--line);
+        background: #fff;
+        padding: 0;
+        touch-action: none;
+        cursor: pointer;
+        font-size: 0.85rem;
+      }
+      .cell[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .cell.empty {
+        background: repeating-linear-gradient(
+          45deg,
+          #f2f5f4,
+          #f2f5f4 6px,
+          #e8eeec 6px,
+          #e8eeec 12px
+        );
+        border-style: dashed;
+        cursor: default;
+      }
+      .gridtools {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.6rem;
+      }
+      .explain {
+        background: #eef6f4;
+        border-radius: 10px;
+        padding: 0.7rem 0.9rem;
+        font-size: 0.9rem;
+        margin: 0 0 1.1rem;
+      }
+      .explain b {
+        font-weight: 600;
+      }
+      .footer {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.78rem;
+        margin-top: 2rem;
+      }
+      .date-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .date-card {
+        margin-bottom: 0.9rem;
+      }
+      .itin {
+        list-style: none;
+        counter-reset: stop;
+        padding: 0;
+        margin: 0.6rem 0 0.8rem;
+        border-left: 3px solid var(--accent, #6d28d9);
+      }
+      .itin li {
+        counter-increment: stop;
+        position: relative;
+        padding: 0.35rem 0 0.55rem 0.9rem;
+      }
+      .itin li::before {
+        content: counter(stop);
+        position: absolute;
+        left: -0.85rem;
+        top: 0.4rem;
+        width: 1.3rem;
+        height: 1.3rem;
+        border-radius: 50%;
+        background: var(--accent, #6d28d9);
+        color: #fff;
+        font-size: 0.75rem;
+        line-height: 1.3rem;
+        text-align: center;
+        font-weight: 700;
+      }
+      .itin .itin-time {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        opacity: 0.8;
+      }
+      .itin .tag {
+        margin-left: 0.3rem;
+      }
+      .format-pick {
+        margin-bottom: 0.7rem;
+      }
+      .format-pick select {
+        width: 100%;
+      }
+      .time-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+      .time-row label {
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+      .time-row select {
+        margin-top: 0.25rem;
+      }
+      .checks.inline {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar > i {
+          transition: none;
+        }
+      }
+
+      .copy-dialog {
+        max-width: 36rem;
+        width: 90%;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        color: var(--ink);
+        padding: 1.3rem;
+      }
+      .copy-dialog::backdrop {
+        background: rgba(36, 21, 62, 0.45);
+      }
+      .copy-dialog textarea {
+        margin-bottom: 1rem;
+      }
+      /* Local v8 visual direction: lavender, tangerine and mint, with readable dark text. */
+      * {
+        box-sizing: border-box;
+      }
+      main,
+      #app,
+      .card {
+        min-width: 0;
+      }
+      .brand a {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+      }
+      .brand-mark {
+        display: inline-grid;
+        place-items: center;
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 12px;
+        background: var(--accent);
+        color: white;
+        font-size: 1.4rem;
+      }
+      .brand-tag {
+        margin-left: auto;
+        font-size: 0.75rem;
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .hero {
+        padding: 1.5rem 0 1.7rem;
+      }
+      .hero h1 {
+        font-size: clamp(2.3rem, 7vw, 3.8rem);
+        line-height: 1.04;
+        margin: 0.7rem 0 1rem;
+      }
+      .hero h1 span {
+        color: var(--accent);
+      }
+      .hero .lead {
+        max-width: 31rem;
+      }
+      .eyebrow {
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--accent-dark);
+      }
+      .hero-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin: 1rem 0 0;
+      }
+      .hero-tags span {
+        padding: 0.35rem 0.65rem;
+        border-radius: 99px;
+        font-size: 0.78rem;
+        background: #fff0cf;
+        color: #65400a;
+      }
+      .hero-tags span:nth-child(2) {
+        background: #e6dcff;
+        color: #4c1d95;
+      }
+      .hero-tags span:nth-child(3) {
+        background: #d6f4e7;
+        color: #155c43;
+      }
+      .card {
+        border-radius: 22px;
+        box-shadow: 0 6px 22px rgba(55, 30, 96, 0.045);
+        padding: 1.25rem;
+      }
+      .card.plan {
+        border-color: var(--accent);
+        background: linear-gradient(150deg, #fff, #f4edff);
+      }
+      .chip {
+        background: #ede5ff;
+        color: #4c1d95;
+        padding: 0.25rem 0.7rem;
+      }
+      .chip + .chip {
+        background: #fff0cf;
+        color: #75400b;
+      }
+      .explain {
+        background: #f3edff;
+      }
+      button.primary {
+        box-shadow: 0 4px 12px rgba(109, 40, 217, 0.16);
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font-size: 1rem;
+      }
+      textarea {
+        resize: vertical;
+      }
+      .facts li {
+        padding: 0.35rem 0;
+      }
+      a,
+      .facts,
+      .summary dd,
+      .hint {
+        overflow-wrap: anywhere;
+      }
+      details {
+        margin: 0.6rem 0;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--accent-dark);
+        padding: 0.4rem 0;
+      }
+      .agrid .rowh {
+        max-width: 8rem;
+      }
+      .gridwrap {
+        max-width: 100%;
+        padding-bottom: 0.65rem;
+      }
+      .gridtools {
+        flex-wrap: wrap;
+      }
+      @media (max-width: 420px) {
+        main {
+          padding: 1rem 0.8rem 3rem;
+        }
+        .card {
+          padding: 1rem;
+          border-radius: 18px;
+        }
+        .brand-tag {
+          display: none;
+        }
+        .invite {
+          gap: 0.5rem;
+        }
+        .code {
+          font-size: 1.5rem;
+        }
+        .checks.inline {
+          grid-template-columns: 1fr;
+        }
+        .date-row input {
+          min-width: 0;
+        }
+      }
+
+      .expense-card {
+        border-top: 4px solid #7c3aed;
+      }
+      .expense-total {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem;
+        background: #f1ebff;
+        border-radius: 12px;
+        margin: 1rem 0;
+      }
+      .expense-total strong {
+        font-size: 1.45rem;
+        color: var(--accent-dark);
+      }
+      .expense-list {
+        list-style: none;
+        margin: 0 0 1rem;
+        padding: 0;
+      }
+      .expense-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        gap: 1rem;
+        padding: 0.8rem 0;
+        border-bottom: 1px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      .expense-list li > div:last-child {
+        text-align: right;
+        flex-shrink: 0;
+      }
+      .delete-expense {
+        display: block;
+        margin: 0.35rem 0 0 auto;
+        font-size: 0.8rem;
+      }
+      .expense-form {
+        margin-top: 1.2rem;
+        border-top: 1px solid var(--line);
+        padding-top: 1rem;
+      }
+      .expense-people {
+        border: 0;
+        padding: 0;
+        margin: 0 0 1rem;
+        min-width: 0;
+      }
+      .expense-people legend {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html {
+        scroll-padding-top: 1rem;
+      }
+      body {
+        min-height: 100vh;
+      }
+      main {
+        max-width: 46rem;
+      }
+      main:has(#app[data-stage="voting"]) {
+        max-width: 73rem;
+      }
+      #app[data-stage="voting"] > .card,
+      #app[data-stage="voting"] > #discovery {
+        max-width: 46rem;
+        margin-inline: auto;
+      }
+      #app[data-stage="voting"] > h1,
+      #app[data-stage="voting"] > .lead,
+      .compare-intro,
+      .compare-title {
+        text-align: center;
+      }
+      .compare-title {
+        font-weight: 800;
+        font-size: 1.6rem;
+        letter-spacing: -0.03em;
+        margin-top: 1.6rem;
+      }
+      .compare-intro {
+        max-width: 43rem;
+        margin: 0 auto 1.4rem;
+      }
+      .comparison {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+        max-width: calc(var(--count) * 24rem);
+        margin: 0 auto 1.2rem;
+        align-items: stretch;
+      }
+      .comparison .option {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        min-width: 0;
+        border: 2px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      .comparison .chosen {
+        border-color: var(--accent);
+        box-shadow: 0 8px 30px #6d28d91c;
+      }
+      .comparison .option:nth-child(2) .chip {
+        background: #d6f4e7;
+        color: #155c43;
+      }
+      .comparison .option:nth-child(3) .chip {
+        background: #fff0cf;
+        color: #744209;
+      }
+      .option-name {
+        min-height: 7.5rem;
+      }
+      .option-name h2 {
+        line-height: 1.25;
+      }
+      .price-line {
+        padding: 0.7rem 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .price-line strong {
+        display: block;
+        line-height: 1.2;
+        font-size: 1.6rem;
+        color: var(--accent-dark);
+      }
+      .quick-facts {
+        margin: 0.4rem 0;
+      }
+      .quick-facts div {
+        display: flex;
+        gap: 0.7rem;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+        font-size: 0.92rem;
+        border-bottom: 1px solid #f2eef7;
+      }
+      .quick-facts dt {
+        color: var(--muted);
+      }
+      .quick-facts dd {
+        font-weight: 600;
+        text-align: right;
+        margin: 0;
+      }
+      .option-fit {
+        flex: 1;
+        padding: 0.6rem 0;
+      }
+      .caution {
+        padding: 0.5rem;
+        background: #fff2d4;
+        color: #674212;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        margin: 0.5rem 0;
+      }
+      .fallback {
+        border-left: 4px solid #d28811;
+      }
+      .search-box {
+        margin-top: 1rem;
+      }
+      .wizard-nav {
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.4rem;
+        padding: 0;
+        margin: 1rem 0 1.4rem;
+      }
+      .wizard-nav li {
+        font-size: 0.86rem;
+        font-weight: 600;
+        text-align: center;
+        color: var(--muted);
+        padding: 0.6rem 0.25rem;
+        border-top: 4px solid var(--line);
+      }
+      .wizard-nav li[aria-current] {
+        color: var(--accent-dark);
+        border-color: var(--accent);
+        background: #f6f1ff;
+        border-radius: 3px 3px 10px 10px;
+      }
+      .wizard-actions {
+        display: flex;
+        gap: 0.8rem;
+        margin-top: 1.2rem;
+      }
+      .wizard-actions .primary {
+        flex: 1;
+      }
+      #pf {
+        scroll-margin-top: 1rem;
+      }
+      .checks {
+        grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      }
+      .check:has(input:checked) {
+        background: #f4efff;
+        border-color: #9667e2;
+      }
+      .select-hours {
+        max-height: 19rem;
+        margin-top: 0.8rem;
+        overscroll-behavior: contain;
+      }
+      .select-hours .colh {
+        position: sticky;
+        top: 0;
+        background: #fff;
+        z-index: 1;
+        padding: 0.3rem 0;
+      }
+      .availability-count {
+        color: var(--accent-dark);
+        font-weight: 600;
+        margin: 0.6rem 0;
+      }
+      .cell[aria-pressed="true"]::after {
+        content: "✓";
+      }
+      .privacy-note {
+        padding: 0.7rem;
+        background: #f4f0fb;
+        border-radius: 10px;
+      }
+      #app h1,
+      .members li span,
+      .check {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 900px) {
+        .comparison {
+          grid-template-columns: repeat(var(--count), minmax(17rem, 1fr));
+          overflow-x: auto;
+          scroll-snap-type: x proximity;
+          padding: 0 0 0.8rem;
+        }
+        .comparison .option {
+          scroll-snap-align: start;
+        }
+      }
+      @media (max-width: 620px) {
+        .comparison {
+          grid-template-columns: repeat(var(--count), 85%);
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+        }
+        .option-name {
+          min-height: 0;
+        }
+        .wizard-nav li {
+          font-size: 0.78rem;
+        }
+        .checks {
+          grid-template-columns: 1fr 1fr;
+        }
+        .check {
+          padding: 0.55rem;
+          font-size: 0.92rem;
+        }
+      }
+      @media (max-width: 620px) {
+        .comparison .option {
+          scroll-snap-align: start;
+        }
+        .comparison {
+          padding-bottom: 1rem;
+        }
+        .price-line strong {
+          font-size: 1.65rem;
+        }
+        .btn-vote {
+          min-height: 48px;
+        }
+        .quick-facts {
+          gap: 0.65rem;
+        }
+      }
+      .mobile-nav {
+        display: none;
+      }
+      @media (max-width: 620px) {
+        .mobile-nav {
+          display: flex;
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          z-index: 10;
+          background: white;
+          border-top: 1px solid #ddd6fe;
+          justify-content: space-around;
+          padding: 0.8rem 0.3rem calc(0.8rem + env(safe-area-inset-bottom));
+          box-shadow: 0 -4px 20px #6d28d912;
+        }
+        .mobile-nav a {
+          color: #6d28d9;
+          font-weight: 700;
+          text-decoration: none;
+          font-size: 0.85rem;
+          padding: 0.5rem;
+        }
+        body {
+          padding-bottom: 5rem;
+        }
+        html {
+          scroll-padding-top: 1rem;
+          scroll-padding-bottom: 5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="brand">
+        <a href="#/"
+          ><span class="brand-mark" aria-hidden="true">g.</span> GroupPlan<span class="brand-tag"
+            >Better together</span
+          ></a
+        >
+      </p>
+      <div id="app" aria-live="polite"></div>
+      <p class="footer">GroupPlan · Singapore · v1.0.0</p>
+    </main>
+    <script>
+      "use strict";
+
+      // ---------- constants (keep in sync with server.js) ----------
+      const CATEGORIES = ["food", "outdoors", "games", "arts", "sports"];
+      const SLOTS = Array.from({ length: 24 }, (_, h) => String(h).padStart(2, "0") + ":00");
+      const TRAVEL = [
+        [0, "Any"],
+        [15, "15 min"],
+        [30, "30 min"],
+        [45, "45 min"],
+        [60, "60 min"]
+      ];
+      const ACTIVITY_COUNTS = [
+        [1, "1 activity"],
+        [2, "2 activities"],
+        [3, "3 activities"]
+      ];
+      const MEAL_CHOICES = [
+        ["none", "No meal"],
+        ["meal", "Include a meal"]
+      ];
+      // Older saved answers of "lunch" or "dinner" mean "include a meal"; lunch or dinner is chosen from the outing's timing.
+      const mealChoice = (v) => (v && v !== "none" ? "meal" : "none");
+      const mealWord = (k) => (k === "lunch" || k === "dinner" ? k : "meal");
+      const DIETARY = [
+        ["halal", "Halal"],
+        ["vegetarian", "Vegetarian"],
+        ["vegan", "Vegan"],
+        ["no-beef", "No beef"],
+        ["no-pork", "No pork"],
+        ["no-seafood", "No seafood"]
+      ];
+      const RATING_LABELS = { 5: "Love it", 4: "Like it", 3: "Okay", 2: "Not keen", 1: "Dislike" };
+      // Complete list of Singapore MRT stations (146, including Bedok South, Sungei Bedok and Xilin, opening 26 Dec 2026).
+      // Keep in sync with mrt-stations.js on the server (a test checks this).
+      const AREAS = [
+        "Admiralty",
+        "Aljunied",
+        "Ang Mo Kio",
+        "Bartley",
+        "Bayfront",
+        "Bayshore",
+        "Beauty World",
+        "Bedok",
+        "Bedok North",
+        "Bedok Reservoir",
+        "Bedok South",
+        "Bencoolen",
+        "Bendemeer",
+        "Bishan",
+        "Boon Keng",
+        "Boon Lay",
+        "Botanic Gardens",
+        "Braddell",
+        "Bras Basah",
+        "Bright Hill",
+        "Buangkok",
+        "Bugis",
+        "Bukit Batok",
+        "Bukit Gombak",
+        "Bukit Panjang",
+        "Buona Vista",
+        "Caldecott",
+        "Canberra",
+        "Cashew",
+        "Changi Airport",
+        "Chinatown",
+        "Chinese Garden",
+        "Choa Chu Kang",
+        "City Hall",
+        "Clarke Quay",
+        "Clementi",
+        "Commonwealth",
+        "Dakota",
+        "Dhoby Ghaut",
+        "Dover",
+        "Downtown",
+        "Esplanade",
+        "Eunos",
+        "Expo",
+        "Farrer Park",
+        "Farrer Road",
+        "Fort Canning",
+        "Gardens by the Bay",
+        "Geylang Bahru",
+        "Great World",
+        "Gul Circle",
+        "Harbourfront",
+        "Havelock",
+        "Haw Par Villa",
+        "Hillview",
+        "Holland Village",
+        "Hougang",
+        "Hume",
+        "Jalan Besar",
+        "Joo Koon",
+        "Jurong East",
+        "Kaki Bukit",
+        "Kallang",
+        "Katong Park",
+        "Kembangan",
+        "Kent Ridge",
+        "Khatib",
+        "King Albert Park",
+        "Kovan",
+        "Kranji",
+        "Labrador Park",
+        "Lakeside",
+        "Lavender",
+        "Lentor",
+        "Little India",
+        "Lorong Chuan",
+        "MacPherson",
+        "Marina Bay",
+        "Marina South Pier",
+        "Marine Parade",
+        "Marine Terrace",
+        "Marsiling",
+        "Marymount",
+        "Mattar",
+        "Maxwell",
+        "Mayflower",
+        "Mountbatten",
+        "Napier",
+        "Newton",
+        "Nicoll Highway",
+        "Novena",
+        "one-north",
+        "Orchard",
+        "Orchard Boulevard",
+        "Outram Park",
+        "Pasir Panjang",
+        "Pasir Ris",
+        "Paya Lebar",
+        "Pioneer",
+        "Potong Pasir",
+        "Promenade",
+        "Punggol",
+        "Punggol Coast",
+        "Queenstown",
+        "Raffles Place",
+        "Redhill",
+        "Rochor",
+        "Sembawang",
+        "Sengkang",
+        "Serangoon",
+        "Shenton Way",
+        "Siglap",
+        "Simei",
+        "Sixth Avenue",
+        "Somerset",
+        "Springleaf",
+        "Stadium",
+        "Stevens",
+        "Sungei Bedok",
+        "Tai Seng",
+        "Tampines",
+        "Tampines East",
+        "Tampines West",
+        "Tan Kah Kee",
+        "Tanah Merah",
+        "Tanjong Katong",
+        "Tanjong Pagar",
+        "Tanjong Rhu",
+        "Telok Ayer",
+        "Telok Blangah",
+        "Tiong Bahru",
+        "Toa Payoh",
+        "Tuas Crescent",
+        "Tuas Link",
+        "Tuas West Road",
+        "Ubi",
+        "Upper Changi",
+        "Upper Thomson",
+        "Woodlands",
+        "Woodlands North",
+        "Woodlands South",
+        "Woodleigh",
+        "Xilin",
+        "Yew Tee",
+        "Yio Chu Kang",
+        "Yishun"
+      ];
+
+      const app = document.getElementById("app");
+      let pollTimer = null;
+
+      // ---------- helpers ----------
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"']/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]
+        );
+      const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+      async function api(method, url, body) {
+        let res;
+        try {
+          res = await fetch(url, {
+            method,
+            headers: {
+              "Content-Type": "application/json",
+              ...(method === "GET" && meId() ? { "X-GroupPlan-Member": meId() } : {})
+            },
+            body: body ? JSON.stringify(body) : undefined
+          });
+        } catch {
+          throw new Error("Can't reach the server. Check your connection and try again.");
+        }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Something went wrong. Try again.");
+        return data;
+      }
+
+      const mem = {
+        get(code) {
+          try {
+            return localStorage.getItem("gp:" + code);
+          } catch {
+            return null;
+          }
+        },
+        set(code, id) {
+          try {
+            localStorage.setItem("gp:" + code, id);
+          } catch {
+            /* private mode */
+          }
+        }
+      };
+
+      function fmtWindow(w) {
+        const d = new Date(w.date + "T00:00:00");
+        return (
+          d.toLocaleDateString("en-SG", { weekday: "short", day: "numeric", month: "short" }) +
+          ", " +
+          slotLabel(w.slot)
+        );
+      }
+
+      function fmtTime(hhmm) {
+        const [h, m] = hhmm.split(":").map(Number);
+        return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`;
+      }
+      function fmtDuration(min) {
+        if (min < 60) return `${min} min`;
+        const h = Math.floor(min / 60),
+          r = min % 60;
+        return r ? `${h} hr ${r} min` : `${h} ${h === 1 ? "hour" : "hours"}`;
+      }
+      function fmtDate(iso) {
+        return new Date(iso + "T00:00:00").toLocaleDateString("en-SG", {
+          weekday: "short",
+          day: "numeric",
+          month: "short"
+        });
+      }
+      function slotLabel(slot) {
+        if (!/^\d{2}:00$/.test(slot)) return slot;
+        const end = Number(slot.slice(0, 2)) + 1;
+        return (
+          fmtTime(slot) +
+          "–" +
+          (end === 24 ? "midnight" : fmtTime(String(end).padStart(2, "0") + ":00"))
+        );
+      }
+      const SLOT_HINT = {};
+      function fmtHr(h) {
+        if (h === 24) return "midnight";
+        return `${((h + 11) % 12) + 1} ${h < 12 ? "am" : "pm"}`;
+      }
+      // Merge consecutive one-hour slots into ranges: ["08:00","09:00","10:00","13:00"] -> "8 am–11 am / 1 pm–2 pm"
+      function fmtRanges(slots) {
+        const hrs = [...new Set(slots.map((s) => Number(s.slice(0, 2))))].sort((a, b) => a - b);
+        const ranges = [];
+        for (const h of hrs) {
+          const last = ranges[ranges.length - 1];
+          if (last && last[1] === h) last[1] = h + 1;
+          else ranges.push([h, h + 1]);
+        }
+        return ranges.map(([a, b]) => `${fmtHr(a)}–${fmtHr(b)}`).join(" / ");
+      }
+      // One line per date, e.g. "Tue, 15 Dec: 8 am–11 am / 1 pm–4 pm"
+      function fmtAvailability(wins) {
+        const byDate = new Map();
+        for (const w of wins) {
+          if (!byDate.has(w.date)) byDate.set(w.date, []);
+          byDate.get(w.date).push(w.slot);
+        }
+        return [...byDate.keys()].sort().map((d) => `${fmtDate(d)}: ${fmtRanges(byDate.get(d))}`);
+      }
+      const startOpts = (sel) =>
+        Array.from(
+          { length: 24 },
+          (_, h) =>
+            `<option value="${h}" ${h === sel ? "selected" : ""}>${fmtTime(String(h).padStart(2, "0") + ":00")}</option>`
+        ).join("");
+      const endOpts = (sel) =>
+        Array.from({ length: 24 }, (_, i) => i + 1)
+          .map(
+            (h) =>
+              `<option value="${h}" ${h === sel ? "selected" : ""}>${h === 24 ? "Midnight (end of day)" : fmtTime(String(h).padStart(2, "0") + ":00")}</option>`
+          )
+          .join("");
+      const hoursToSlots = (a, b) =>
+        SLOTS.filter((s) => Number(s.slice(0, 2)) >= a && Number(s.slice(0, 2)) < b);
+
+      function showError(el, msg) {
+        el.innerHTML = msg ? `<div class="error" role="alert">${esc(msg)}</div>` : "";
+      }
+
+      function toast(msg) {
+        const t = document.createElement("div");
+        t.className = "toast";
+        t.textContent = msg;
+        t.setAttribute("role", "status");
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 1800);
+      }
+
+      async function copy(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          toast("Copied");
+        } catch {
+          const dialog = document.createElement("dialog");
+          dialog.className = "copy-dialog";
+          const heading = document.createElement("h2");
+          heading.textContent = "Copy this summary or link";
+          const instructions = document.createElement("p");
+          instructions.textContent =
+            "Automatic copying is unavailable. Select the text, then copy it manually.";
+          const field = document.createElement("textarea");
+          field.value = text;
+          field.readOnly = true;
+          field.rows = 10;
+          field.setAttribute("aria-label", "Text to copy");
+          const close = document.createElement("button");
+          close.textContent = "Done";
+          close.onclick = () => dialog.close();
+          dialog.append(heading, instructions, field, close);
+          document.body.append(dialog);
+          dialog.addEventListener("close", () => dialog.remove(), { once: true });
+          dialog.showModal();
+          field.focus();
+          field.select();
+        }
+      }
+
+      // ---------- routing ----------
+      function route() {
+        clearInterval(pollTimer);
+        const m = location.hash.match(/^#\/o\/([A-Za-z0-9]+)/);
+        if (m) return renderOuting(m[1].toUpperCase());
+        CODE = null;
+        delete app.dataset.stage;
+        localBusy = false;
+        renderHome();
+      }
+
+      // ---------- Home ----------
+      function renderHome() {
+        app.innerHTML = `
+    <section class="hero"><h1>Good plans.<br><span>Better company.</span></h1>
+    <p class="lead">Share your availability and budget, compare up to three outings, then vote with friends.</p></section>
+    <button class="primary block" id="create">Create an outing</button>
+    <p class="divider">or join a friend's outing</p>
+    <form id="joinForm" class="card" novalidate>
+      <div id="err"></div>
+      <div class="field" style="margin-bottom:.8rem">
+        <label for="code">Group code</label>
+        <input id="code" type="text" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="e.g. K7M2Q">
+      </div>
+      <button class="block" type="submit">Join outing</button>
+    </form>`;
+        document.getElementById("create").onclick = () => renderCreate();
+        document.getElementById("joinForm").onsubmit = (e) => {
+          e.preventDefault();
+          const code = document.getElementById("code").value.trim().toUpperCase();
+          if (!/^[A-Z0-9]{5}$/.test(code))
+            return showError(
+              document.getElementById("err"),
+              "Enter the 5-character code your friend shared."
+            );
+          location.hash = "#/o/" + code;
+        };
+      }
+
+      // ---------- Create outing ----------
+      function renderCreate() {
+        const dates = [{ date: "", start: 8, end: 23 }];
+        app.innerHTML = `
+    <h1>New outing</h1><p class="lead">Choose possible dates and the hours for each date, in Singapore time.</p>
+    <form id="f" class="card" novalidate>
+      <div id="err"></div>
+      <div class="field"><label for="name">Outing name</label>
+        <input id="name" type="text" maxlength="60" placeholder="Saturday catch-up" autocomplete="off"></div>
+      <div class="field"><label for="organiser">Your display name</label>
+        <input id="organiser" type="text" maxlength="30" autocomplete="given-name"></div>
+      <input id="area" type="hidden" value="Singapore">
+      <div class="field"><span class="label">Possible dates and hours (Singapore time)</span>
+        <div id="dates"></div>
+        <button type="button" class="small" id="addDate">Add another date</button>
+        <p class="hint">Choose the hours you can offer for each date. They can differ from date to date. Members select one-hour blocks. All times are Singapore time (UTC+8).</p></div>
+      <button class="primary block" type="submit">Create outing</button>
+    </form>`;
+        const box = document.getElementById("dates");
+        const drawDates = () => {
+          box.innerHTML = dates
+            .map(
+              (d, i) => `
+      <div class="date-card">
+        <div class="date-row">
+          <input type="date" aria-label="Date ${i + 1}" data-i="${i}" data-f="date" value="${esc(d.date)}">
+          ${dates.length > 1 ? `<button type="button" class="small" data-rm="${i}" aria-label="Remove date ${i + 1}">Remove</button>` : "<span></span>"}
+        </div>
+        <div class="time-row">
+          <label>From <select data-i="${i}" data-f="start" aria-label="Date ${i + 1} start time">${startOpts(d.start)}</select></label>
+          <label>Until <select data-i="${i}" data-f="end" aria-label="Date ${i + 1} end time">${endOpts(d.end)}</select></label>
+        </div>
+      </div>`
+            )
+            .join("");
+        };
+        drawDates();
+        const onField = (e) => {
+          const t = e.target,
+            i = t.dataset.i;
+          if (i === undefined || !t.dataset.f) return;
+          dates[i][t.dataset.f] = t.dataset.f === "date" ? t.value : Number(t.value);
+        };
+        box.addEventListener("input", onField);
+        box.addEventListener("change", onField);
+        box.addEventListener("click", (e) => {
+          const i = e.target.dataset.rm;
+          if (i !== undefined) {
+            dates.splice(+i, 1);
+            drawDates();
+          }
+        });
+        document.getElementById("addDate").onclick = () => {
+          if (dates.length < 7) {
+            const last = dates[dates.length - 1];
+            dates.push({ date: "", start: last.start, end: last.end });
+            drawDates();
+          }
+        };
+
+        document.getElementById("f").onsubmit = async (e) => {
+          e.preventDefault();
+          const err = document.getElementById("err");
+          const btn = e.target.querySelector("button[type=submit]");
+          showError(err, "");
+          const filled = dates.filter((d) => d.date);
+          if (!filled.length) return showError(err, "Pick at least one date.");
+          if (new Set(filled.map((d) => d.date)).size !== filled.length)
+            return showError(err, "Two of your dates are the same.");
+          const bad = filled.find((d) => d.end <= d.start);
+          if (bad)
+            return showError(
+              err,
+              `${fmtDate(bad.date)}: the end time must be later than the start time.`
+            );
+          const days = filled.map((d) => ({ date: d.date, slots: hoursToSlots(d.start, d.end) }));
+          btn.disabled = true;
+          try {
+            const r = await api("POST", "/api/outings", {
+              name: document.getElementById("name").value,
+              organiser: document.getElementById("organiser").value,
+              area: document.getElementById("area").value,
+              days
+            });
+            mem.set(r.code, r.memberId);
+            location.hash = "#/o/" + r.code;
+          } catch (ex) {
+            showError(err, ex.message);
+            btn.disabled = false;
+          }
+        };
+      }
+
+      // ---------- Outing page (join, planning, voting, confirmed plan) ----------
+      let S = null; // latest outing view from the server
+      let CODE = null;
+      let formOpen = false; // true while the preferences form is on screen
+      let lastSig = "";
+      let actionError = "";
+      let localBusy = false;
+
+      const meId = () => mem.get(CODE) || "";
+      const fetchOuting = () => api("GET", `/api/outings/${CODE}`);
+      const sigOf = (v) =>
+        JSON.stringify([
+          v.status,
+          v.round,
+          v.options.map((o) => o.id),
+          v.lastResult && v.lastResult.message,
+          v.discovery,
+          v.generating,
+          v.notice,
+          v.windows.map((w) => w.id),
+          (v.slotRequests || []).length,
+          v.you && v.you.requestedSlots,
+          v.you && v.you.vote,
+          v.confirmed && v.confirmed.optionId,
+          v.options.map((o) => o.weather && (o.weather.summary || o.weather.reason))
+        ]);
+
+      async function renderOuting(code) {
+        CODE = code;
+        actionError = "";
+        app.innerHTML = `<p class="lead">Loading…</p>`;
+        try {
+          S = await fetchOuting();
+        } catch (ex) {
+          app.innerHTML = `<h1>Outing not found</h1><div class="error" role="alert">${esc(ex.message)}</div><button class="block" onclick="location.hash='#/'">Back to home</button>`;
+          return;
+        }
+        if (!S.you && S.status === "confirmed") {
+          app.innerHTML =
+            "<h1>This outing is confirmed</h1><p>Open this link in the browser you joined with, or ask a friend for the plan summary.</p>";
+          return;
+        }
+        if (!S.you) return renderJoin(S);
+        draw();
+        pollTimer = setInterval(poll, 3000);
+      }
+
+      async function poll() {
+        const code = CODE,
+          previous = S;
+        try {
+          const fresh = await fetchOuting();
+          if (CODE !== code || localBusy || previous !== S) return;
+          S = fresh;
+          const sig = sigOf(S);
+          if (sig !== lastSig && (!formOpen || S.status === "confirmed")) draw();
+          else drawLive();
+        } catch {
+          /* ignore transient errors */
+        }
+      }
+
+      function renderJoin(outing) {
+        app.innerHTML = `
+    <h1>${esc(outing.name)}</h1>
+    <p class="lead">${esc(outing.members[0].name)} invited you. ${outing.members.length} ${outing.members.length === 1 ? "person has" : "people have"} joined so far.</p>
+    <form id="f" class="card" novalidate>
+      <div id="err"></div>
+      <div class="field"><label for="name">Your display name</label>
+        <input id="name" type="text" maxlength="30" autocomplete="given-name"></div>
+      <button class="primary block" type="submit">Join outing</button>
+    </form>`;
+        document.getElementById("f").onsubmit = async (e) => {
+          e.preventDefault();
+          const err = document.getElementById("err");
+          const btn = e.target.querySelector("button[type=submit]");
+          showError(err, "");
+          btn.disabled = true;
+          try {
+            const r = await api("POST", `/api/outings/${outing.code}/join`, {
+              name: document.getElementById("name").value
+            });
+            mem.set(outing.code, r.memberId);
+            renderOuting(outing.code);
+          } catch (ex) {
+            showError(err, ex.message);
+            btn.disabled = false;
+          }
+        };
+      }
+
+      // Full page draw. Called when the planning state changes.
+      function draw() {
+        lastSig = sigOf(S);
+        const link = location.origin + "/#/o/" + S.code;
+        const isOrg = S.you.isOrganiser;
+        const showInvite = S.status === "collecting";
+        app.dataset.stage = S.status;
+        const prefsBlock = '<section class="card" id="prefsCard" aria-labelledby="pf"></section>';
+        app.innerHTML = `
+    <h1>${esc(S.name)}</h1>
+    <p class="lead">${esc(S.area)}. You are in as ${esc(S.you.name)}.</p>
+    ${S.notice ? `<div class="notice" role="status">${esc(S.notice)}</div>` : ""}
+    ${S.discovery?.fallback === "quota" ? `<div class="notice fallback" role="status"><b>Using the curated backup</b><br>${esc(S.discovery.message)}</div>` : ""}
+    <div id="main"></div>
+    <div id="discovery"></div>
+    ${
+      showInvite
+        ? `
+    <section class="card" aria-labelledby="inv">
+      <h2 id="inv">${isOrg ? "Invite your friends" : "Invitation link"}</h2>
+      <div class="invite">
+        <div class="code" aria-label="Group code">${esc(S.code)}</div>
+        <button class="small" data-act="copy" data-link="${esc(link)}">Copy link</button>
+      </div>
+      <div class="linkline">${esc(link)}</div>
+    </section>`
+        : ""
+    }
+    ${showInvite && !S.you.preferences ? prefsBlock : ""}
+    <section class="card" aria-labelledby="who">
+      <h2 id="who">${S.status === "voting" ? "Who has voted" : isOrg ? "Who has responded" : "Who's in"}</h2>
+      <div id="members"></div>
+      <div id="actions"></div>
+    </section>
+    ${S.you.preferences && S.status !== "confirmed" ? prefsBlock : ""}
+    ${S.status !== "confirmed" ? '<section class="card" id="groupAvail" aria-label="Group availability"></section>' : ""}
+    <nav class="mobile-nav" aria-label="Outing navigation"><a href="#who">Group</a>${S.status !== "confirmed" ? '<a href="#prefsCard">Preferences</a>' : ""}<a href="#main">Options</a>${S.status === "confirmed" ? '<a href="#expenseHeading">Expenses</a>' : ""}</nav>`;
+        drawMain();
+        drawLive();
+        if (S.status !== "confirmed") drawPrefs(false);
+        else formOpen = false;
+      }
+
+      // Confirmed outing: shared, equal-share expense ledger. No bank or Splitwise account connection.
+      function expenseSection() {
+        return `<section class="card expense-card" aria-labelledby="expenseHeading">
+    <h2 id="expenseHeading">Split expenses</h2>
+    <p class="hint">Log actual group expenses in SGD, choose who shares each bill, and see who owes whom. No money is transferred.</p>
+    <div id="expenseLedger"></div>
+    <form id="expenseForm" class="expense-form">
+      <h3>Add an expense</h3>
+      <div id="expenseError" role="alert"></div>
+      <div class="field"><label for="expenseTitle">What was it for?</label><input id="expenseTitle" type="text" maxlength="80" placeholder="Dinner, tickets, taxi..." required></div>
+      <div class="field"><label for="expenseAmount">Total paid (S$)</label><input id="expenseAmount" type="number" inputmode="decimal" min="0.01" max="10000" step="0.01" required></div>
+      <div class="field"><label for="expensePayer">Paid by</label><select id="expensePayer">${S.members.map((m) => `<option${m.name === S.you.name ? " selected" : ""}>${esc(m.name)}</option>`).join("")}</select></div>
+      <fieldset class="expense-people"><legend>Split equally between</legend><div class="checks">${S.members.map((m) => `<label class="check"><input type="checkbox" name="expensePerson" value="${esc(m.name)}" checked>${esc(m.name)}</label>`).join("")}</div></fieldset>
+      <button class="primary block" type="submit">Add expense</button>
+    </form>
+    <p class="hint">Want to track repayments externally? Copy the balances or <a class="link" href="https://www.splitwise.com/" target="_blank" rel="noopener noreferrer">open Splitwise</a> to enter them manually. No automatic sync.</p>
+  </section>`;
+      }
+      function drawExpenseLedger() {
+        const el = document.getElementById("expenseLedger");
+        if (!el || !S.expenses) return;
+        const e = S.expenses;
+        const sig = JSON.stringify(e);
+        if (el.dataset.signature === sig) return;
+        el.dataset.signature = sig;
+        el.innerHTML = `<div class="expense-total"><span>Total recorded</span><strong>${money(e.totalCents)}</strong></div>
+    ${
+      e.entries.length
+        ? `<ul class="expense-list">${e.entries.map((x) => `<li><div><b>${esc(x.title)}</b><p class="hint">Paid by ${esc(x.payer)} · Split between ${x.participants.map(esc).join(", ")}</p></div><div><b>${money(x.amountCents)}</b>${x.canDelete ? `<button type="button" class="small delete-expense" data-act="deleteExpense" data-id="${esc(x.id)}" aria-label="Remove ${esc(x.title)}">Remove</button>` : ""}</div></li>`).join("")}</ul>
+    <h3>Net balances</h3>
+    <ul class="expense-list">${e.net.map((n) => `<li><span>${esc(n.name)}</span><b>${n.cents === 0 ? "Even" : n.cents > 0 ? "Gets back " + money(n.cents) : "Owes " + money(-n.cents)}</b></li>`).join("")}</ul>
+    <h3>Suggested repayments</h3>
+    ${e.transfers.length ? `<ul class="expense-list">${e.transfers.map((t) => `<li><span>${esc(t.from)} pays ${esc(t.to)}</span><b>${money(t.cents)}</b></li>`).join("")}</ul>` : "<p>Everyone is even.</p>"}
+    <button type="button" class="block" data-act="copyExpenses">Copy balances and repayments</button>`
+        : '<p class="hint">No expenses yet. Add your first shared bill below.</p>'
+    }`;
+      }
+      function expenseSummary() {
+        const e = S.expenses;
+        if (!e) return "";
+        return [
+          `GroupPlan · ${S.name} — Expenses`,
+          `Total: ${money(e.totalCents)}`,
+          ...e.entries.map(
+            (x) =>
+              `${x.title}: ${money(x.amountCents)} paid by ${x.payer} (split: ${x.participants.join(", ")})`
+          ),
+          "Net balances:",
+          ...e.net.map(
+            (n) =>
+              `${n.name}: ${n.cents === 0 ? "Even" : n.cents > 0 ? "Gets back " + money(n.cents) : "Owes " + money(-n.cents)}`
+          ),
+          "Suggested repayments:",
+          ...(e.transfers.length
+            ? e.transfers.map((t) => `${t.from} pays ${t.to}: ${money(t.cents)}`)
+            : ["Everyone is even."]),
+          "Repayments are suggestions only; not recorded as paid."
+        ].join("\n");
+      }
+      app.addEventListener("submit", async (e) => {
+        if (e.target.id !== "expenseForm") return;
+        e.preventDefault();
+        const f = e.target,
+          btn = f.querySelector("button[type=submit]"),
+          err = document.getElementById("expenseError"),
+          code = CODE;
+        btn.disabled = true;
+        showError(err, "");
+        try {
+          const updated = await api("POST", `/api/outings/${code}/expenses`, {
+            memberId: meId(),
+            title: document.getElementById("expenseTitle").value,
+            amount: document.getElementById("expenseAmount").value,
+            payer: document.getElementById("expensePayer").value,
+            participants: [...f.querySelectorAll("[name=expensePerson]:checked")].map(
+              (c) => c.value
+            )
+          });
+          if (CODE !== code) return;
+          S = updated;
+          f.reset();
+          drawExpenseLedger();
+          toast("Expense added");
+        } catch (ex) {
+          showError(err, ex.message);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // ----- main output area: no-options notice, options to vote on, or the confirmed plan -----
+      function fmtEnd(start, duration) {
+        const [h, m] = start.split(":").map(Number);
+        const end = h * 60 + m + duration;
+        return end === 1440
+          ? "midnight"
+          : fmtTime(
+              String(Math.floor(end / 60)).padStart(2, "0") +
+                ":" +
+                String(end % 60).padStart(2, "0")
+            );
+      }
+      function money(cents) {
+        return "S$" + (cents / 100).toFixed(2);
+      }
+      function fmtCost(c, low = c) {
+        if (Number.isFinite(low) && low < c) return `S$${low}–${c} per person`;
+        return c == null
+          ? "Unknown — check venue price"
+          : c === 0
+            ? "Free entry (check source)"
+            : `About $${Number(c)} per person`;
+      }
+
+      let planFormat = null; // organiser's chosen outing format, e.g. "single", "same-3", "multi-2"
+      const FORMATS = [
+        ["single", "One activity"],
+        ["same-2", "Same day: 2 activities in a row"],
+        ["same-3", "Same day: 3 activities in a row"],
+        ["multi-2", "2 days: one activity each day"],
+        ["multi-3", "3 days: one activity each day"]
+      ];
+      function formatFromPlan(plan) {
+        if (!plan || !(plan.stops > 1)) return "single";
+        return (plan.mode === "multi-day" ? "multi-" : "same-") + plan.stops;
+      }
+      function formatToBody(value) {
+        const [kind, n] = String(value || "single").split("-");
+        if (kind === "single") return { stops: 1 };
+        return { stops: Number(n), itineraryMode: kind === "multi" ? "multi-day" : "same-day" };
+      }
+      const optionTitle = (o) =>
+        o.itinerary ? o.itinerary.map((s) => s.name).join(" → ") : o.name;
+      const stopPrice = (s) =>
+        s.cost == null ? "price unknown" : s.cost === 0 ? "free" : `about S$${s.cost}`;
+      // Total known per-person cost across stops; unknown prices are counted, never guessed.
+      function itineraryCost(o) {
+        const known = o.itinerary.filter((s) => Number.isFinite(s.cost));
+        return {
+          total: known.reduce((sum, s) => sum + s.cost, 0),
+          unknown: o.itinerary.length - known.length
+        };
+      }
+      function itineraryWhen(o) {
+        const first = o.itinerary[0],
+          last = o.itinerary[o.itinerary.length - 1];
+        if (o.itineraryMode === "multi-day")
+          return `${fmtDate(first.date)} – ${fmtDate(last.date)}`;
+        return `${fmtDate(first.date)}<br>${fmtTime(first.startTime)}–${fmtEnd(last.startTime, last.durationMin)}`;
+      }
+      function itineraryList(o, withCalendar = false) {
+        if (!o.itinerary) return "";
+        const multi = o.itineraryMode === "multi-day";
+        return `<ol class="itin" aria-label="Itinerary">${o.itinerary
+          .map(
+            (s, i) => `
+    <li><span class="itin-time">${multi ? `Day ${i + 1} · ${esc(fmtDate(s.date))}, ` : ""}${esc(fmtTime(s.startTime))}–${esc(fmtEnd(s.startTime, s.durationMin))}</span>
+      <b>${esc(s.name)}</b>${s.isMain ? '<span class="tag">main pick</span>' : ""}${s.mealKind ? `<span class="tag">${s.addedMeal ? "suggested " : ""}${esc(mealWord(s.mealKind))}</span>` : ""}
+      <span class="hint">${esc(s.area)} · ${esc(stopPrice(s))}${!multi && s.legMin ? ` · about ${s.legMin} min travel from the previous stop` : ""}${s.addedMeal && s.nearTo && Number.isFinite(s.nearMin) ? ` · chosen to be near ${esc(s.nearTo)} (about ${s.nearMin} min away)` : ""}</span>
+      ${withCalendar ? `<br><a class="link" target="_blank" rel="noopener noreferrer" href="${calendarLink({ name: s.name, area: s.area, window: { date: s.date }, startTime: s.startTime, durationMin: s.durationMin })}">Add to Google Calendar</a> · <a class="link" target="_blank" rel="noopener noreferrer" href="${esc(s.mapsUrl)}">Map</a>` : ""}</li>`
+          )
+          .join("")}</ol>
+    ${o.itineraryNote ? `<p class="hint">${esc(o.itineraryNote)}</p>` : ""}${o.mealNote ? `<p class="hint">${esc(o.mealNote)}</p>` : ""}`;
+      }
+
+      function optionFacts(o) {
+        return `
+    ${o.itinerary ? `<p class="hint">The details below are for the main stop, ${esc(o.name)}. Other stops have their own map and calendar links above.</p>` : ""}
+    <ul class="facts">
+      <li><b>When:</b> ${esc(fmtDate(o.window.date))}, ${esc(fmtTime(o.startTime))}–${esc(fmtEnd(o.startTime, o.durationMin))}</li>
+      ${!o.itinerary && o.mealNote ? `<li><b>Meal:</b> ${esc(o.mealNote)}</li>` : ""}
+      <li><b>How long:</b> about ${esc(fmtDuration(o.durationMin))}${o.durationNote ? `<br><span class="hint">${esc(o.durationNote)}</span>` : ""}</li>
+      <li><b>Where:</b> ${esc(o.area)} · <a class="link" href="${esc(o.mapsUrl)}" target="_blank" rel="noopener">Open in Maps</a></li>
+      <li><b>Cost:</b> ${fmtCost(o.cost, o.costMin)} ${o.cost == null ? "" : o.priceStatus === "verified" || o.priceStatus === "free" ? '<span class="estimate">(' + esc(o.priceLabel) + ")</span>" : '<span class="estimate">(source/sample estimate)</span>'}</li>
+      ${o.priceStatus ? `<li><b>Price label:</b> ${esc(o.priceLabel)}${o.priceCheckedOn ? ' <span class="estimate">(checked ' + esc(o.priceCheckedOn) + ")</span>" : ""}${o.priceSourceUrl ? ' · <a class="link" href="' + esc(o.priceSourceUrl) + '" target="_blank" rel="noopener noreferrer">Price source ↗</a>' : ""}${o.priceNote ? '<br><span class="hint">' + esc(o.priceNote) + "</span>" : ""}</li>` : ""}
+      ${o.budgetNote ? `<li><b>Budget:</b> <span class="caution">${esc(o.budgetNote)}</span></li>` : ""}
+      ${o.timingNote ? `<li><b>Suitable hours:</b> <span class="estimate">${esc(o.timingNote)}</span></li>` : ""}
+      ${o.openHours ? `<li><b>Opening hours:</b> ${esc(fmtTime(String(o.openHours.open).padStart(2, "0") + ":00"))}–${o.openHours.close >= 24 ? "midnight or later" : esc(fmtTime(String(o.openHours.close).padStart(2, "0") + ":00"))}${o.hoursSourceUrl ? ' · <a class="link" href="' + esc(o.hoursSourceUrl) + '" target="_blank" rel="noopener noreferrer">Official page ↗</a>' : ""}</li>` : ""}
+      ${o.dietNotes && o.dietNotes.length ? `<li><b>Dietary:</b> ${o.dietNotes.map(esc).join("<br>")}</li>` : ""}
+      ${o.groupFit ? `<li><b>Group travel:</b> ${o.groupFit.maxTravelMin !== null ? "up to about " + o.groupFit.maxTravelMin + " min (distance estimate)" : "No estimate available"} · ${o.groupFit.travelKnownCount}/${o.groupFit.memberCount} members estimated</li>` : ""}
+      ${o.weather ? (o.weather.available ? `<li><b>Weather:</b> ${esc(o.weather.summary)} <span class="estimate">(central Singapore forecast)</span>${o.weather.advisory ? '<br><span class="hint">' + esc(o.weather.advisory) + "</span>" : ""}</li>` : `<li><b>Weather:</b> <span class="estimate">${esc(o.weather.reason)}</span></li>`) : ""}
+      ${o.travelEstimate ? `<li><b>Your trip:</b> about ${o.travelEstimate.minutes} min from ${esc(S.you.preferences.startArea)} <span class="estimate">(distance-based estimate)</span></li>` : o.travelMin ? `<li><b>Your trip:</b> about ${o.travelMin} min <span class="estimate">(rough estimate)</span></li>` : o.discovered ? "<li><b>Your trip:</b> Location not resolved yet. Use transit directions below.</li>" : ""}
+      ${o.address ? `<li><b>Address:</b> ${esc(o.address)}</li>` : ""}
+      ${o.locationBasis && o.travelMin ? `<li class="hint">Location basis: ${esc(o.locationBasis)}. Travel starts from your selected area centre, not your exact position.</li>` : ""}
+      ${o.directionsUrl ? `<li><a class="link" href="${esc(o.directionsUrl)}" target="_blank" rel="noopener noreferrer">Check bus / MRT directions ↗</a></li>` : ""}
+      ${o.locationSourceUrl ? `<li class="hint">Location data: <a class="link" href="${esc(o.locationSourceUrl)}" target="_blank" rel="noopener noreferrer">${o.locationSourceUrl.includes("data.gov.sg") ? "NEA / data.gov.sg" : "OneMap"}</a></li>` : ""}
+    </ul>
+    ${o.sourceUrl ? `<p><a class="link" href="${esc(o.sourceUrl)}" target="_blank" rel="noopener noreferrer">Source: ${esc(o.sourceTitle || "venue information")}</a></p>` : ""}
+    ${o.costFloor != null ? `<p class="hint">Source starting price: S$${Number(o.costFloor)} per person. Final price is unverified.</p>` : ""}
+    ${o.priceQuote ? `<p class="hint">Price excerpt: “${esc(o.priceQuote)}”</p>` : ""}
+    ${o.aiReason ? `<p class="hint">Why this idea: ${esc(o.aiReason)}</p>` : ""}
+    ${o.warnings?.length ? `<details><summary>What still needs checking</summary><ul class="hint">${o.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details>` : ""}`;
+      }
+
+      function planSummary(state = S) {
+        if (state.status !== "confirmed") return "";
+        const o = state.options.find((o) => o.id === state.confirmed.optionId);
+        if (!o) return "";
+        const pending = (o.warnings || []).length > 0;
+        if (o.itinerary) {
+          const c = itineraryCost(o),
+            multi = o.itineraryMode === "multi-day";
+          return [
+            `GroupPlan · ${state.name}`,
+            o.tentative
+              ? "TENTATIVE ITINERARY — details still need checking"
+              : "GROUP ITINERARY CHOSEN",
+            ...o.itinerary.map(
+              (s, i) =>
+                `${i + 1}. ${multi ? "Day " + (i + 1) + " · " : ""}${fmtDate(s.date)}, ${fmtTime(s.startTime)}–${fmtEnd(s.startTime, s.durationMin)} — ${s.name} (${s.address || s.area}), ${stopPrice(s)}${!multi && s.legMin ? `, about ${s.legMin} min from the previous stop` : ""}\n   Map: ${s.mapsUrl}`
+            ),
+            `Total known cost: S$${c.total} per person${c.unknown ? ` plus ${c.unknown} stop(s) with unknown price` : ""}`,
+            "All times are Singapore time (UTC+8).",
+            "Check current prices, opening hours, booking availability and travel before going.",
+            "Reservations and payments are arranged separately."
+          ].join("\n");
+        }
+        return [
+          `GroupPlan · ${state.name}`,
+          o.tentative ? "TENTATIVE PLAN — details still need checking" : "GROUP PLAN CHOSEN",
+          o.name,
+          state.discovery?.fallback === "quota"
+            ? "Source: curated backup (AI search limit reached)"
+            : null,
+          `When: ${fmtDate(o.window.date)}, ${fmtTime(o.startTime)}–${fmtEnd(o.startTime, o.durationMin)} (Singapore time, UTC+8)`,
+          `Activity duration: about ${fmtDuration(o.durationMin)} (travel excluded)`,
+          `Where: ${o.address || o.area}`,
+          `Cost: ${fmtCost(o.cost, o.costMin)}${o.priceLabel ? " (" + o.priceLabel + ")" : ""}`,
+          o.weather && o.weather.available ? `Weather forecast: ${o.weather.summary}` : null,
+          o.sourceUrl ? `Source: ${o.sourceUrl}` : null,
+          o.priceSourceUrl && o.priceSourceUrl !== o.sourceUrl
+            ? `Price source: ${o.priceSourceUrl}`
+            : null,
+          o.budgetNote || null,
+          `Map: ${o.mapsUrl}`,
+          pending || o.tentative
+            ? "Check current price, opening hours, booking availability and travel before going."
+            : null,
+          "Reservations and payments are arranged separately."
+        ]
+          .filter(Boolean)
+          .join("\n");
+      }
+
+      function comparisonCard(o, vote) {
+        const chosen = vote === o.id,
+          g = o.groupFit;
+        const it = o.itinerary ? itineraryCost(o) : null;
+        const price = it
+          ? it.total === 0 && it.unknown
+            ? "Unknown"
+            : "S$" + it.total + (it.unknown ? " + ?" : "")
+          : o.cost == null
+            ? "Unknown"
+            : o.cost === 0
+              ? "Free"
+              : Number.isFinite(o.costMin) && o.costMin < o.cost
+                ? "S$" + o.costMin + "–" + o.cost
+                : money(Math.round(o.cost * 100));
+        const trip = o.travelMin == null ? "Check route" : o.travelMin + " min";
+        const weather = o.weather?.available
+          ? o.weather.summary
+          : o.weather?.reason || "Forecast unavailable";
+        return `<article class="card option ${chosen ? "chosen" : ""}" aria-labelledby="${o.id}h">
+    <div class="option-name"><span class="chip">${esc(o.itinerary ? [...new Set(o.itinerary.map((s) => s.category))].join(" + ") : o.category)}</span>
+    <h2 id="${o.id}h">${esc(optionTitle(o))}</h2><span class="hint">${o.itinerary ? o.itinerary.length + " stops" + (o.itineraryMode === "multi-day" ? " over " + o.itinerary.length + " days" : " in one day") : esc(o.area)}</span></div>
+    ${it ? itineraryList(o) : ""}
+    <div class="price-line"><strong>${price}</strong> <span class="hint">${it ? "total per person for " + o.itinerary.length + " stops" + (it.unknown ? " · " + it.unknown + " price not verified" : "") : (o.cost > 0 ? "per person · " : "") + (o.cost == null ? "Price not verified" : esc(o.priceLabel || "Check source"))}</span>
+      ${!it && (o.priceSourceUrl || o.sourceUrl) ? `<p><a class="link" href="${esc(o.priceSourceUrl || o.sourceUrl)}" target="_blank" rel="noopener noreferrer">${o.cost == null ? "Check venue pricing ↗" : "View price source ↗"}</a></p>` : ""}
+      ${!it && o.costFloor != null ? `<p class="hint">From S$${Number(o.costFloor)} per person; full price unknown.</p>` : ""}
+      ${o.budgetNote ? `<p class="caution">${esc(o.budgetNote)}</p>` : ""}</div>
+    <dl class="quick-facts">
+      <div><dt>When</dt><dd>${it ? itineraryWhen(o) : esc(fmtDate(o.window.date)) + "<br>" + esc(fmtTime(o.startTime)) + "–" + esc(fmtEnd(o.startTime, o.durationMin))}</dd></div>
+      <div><dt>Duration</dt><dd>${it ? esc(fmtDuration(o.itinerary.reduce((n, s) => n + s.durationMin, 0))) + " total" : esc(fmtDuration(o.durationMin))}</dd></div>
+      <div><dt>${it ? "Trip to main stop" : "Your trip"}</dt><dd>${trip}</dd></div>
+      <div><dt>Longest trip</dt><dd>${g?.maxTravelMin != null ? "~" + g.maxTravelMin + " min" : "Check route"}</dd></div>
+      <div><dt>Group rating</dt><dd>${g?.averageRating != null ? g.averageRating + "/5" : "—"}</dd></div>
+      <div><dt>Lowest rating</dt><dd>${g?.lowestRating != null ? g.lowestRating + "/5" : "—"}</dd></div>
+    </dl>
+    <div class="option-fit"><p class="fit">${esc(o.fairness)}</p>
+    <p class="hint">${esc(weather)}</p>
+    ${o.weather?.advisory ? `<p class="caution">${esc(o.weather.advisory)}</p>` : ""}
+    ${o.dietNotes?.length ? `<p class="hint">${o.dietNotes.map(esc).join(" ")}</p>` : ""}
+    ${o.tentative ? '<p class="hint">Estimated trip and duration. Check hours and price.</p>' : ""}</div>
+    <details><summary>Why it fits, directions &amp; sources</summary><p class="hint">${esc(o.explanation)}</p>${optionFacts(o)}</details>
+    <button class="block btn-vote" data-act="vote" data-opt="${o.id}" aria-pressed="${chosen}">${chosen ? "Your vote ✓" : "Vote for this"}</button>
+  </article>`;
+      }
+
+      function calendarLink(o) {
+        const start = new Date(o.window.date + "T" + o.startTime + ":00+08:00");
+        const end = new Date(start.getTime() + o.durationMin * 60000);
+        const stamp = (d) =>
+          d
+            .toISOString()
+            .replace(/[-:]/g, "")
+            .replace(/\.\d{3}/, "");
+        return (
+          "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
+          encodeURIComponent(o.name) +
+          "&dates=" +
+          stamp(start) +
+          "/" +
+          stamp(end) +
+          "&location=" +
+          encodeURIComponent(o.name + " " + o.area + " Singapore")
+        );
+      }
+      function drawMain() {
+        const el = document.getElementById("main");
+        if (S.status === "confirmed") {
+          const win = S.options.find((o) => o.id === S.confirmed.optionId);
+          el.innerHTML = `
+      <section class="card plan" aria-labelledby="planh">
+        <p class="kicker">${win.tentative ? "Tentative plan chosen" : "Plan confirmed"}</p>
+        <h2 id="planh" style="font-size:1.5rem;letter-spacing:-.02em">${esc(optionTitle(win))}</h2>
+        <span class="chip">${esc(win.itinerary ? [...new Set(win.itinerary.map((x) => x.category))].join(" + ") : win.category)}</span>
+        ${itineraryList(win, true)}
+        ${optionFacts(win)}
+        <button class="primary block" data-act="copyPlan" style="margin:1rem 0">Copy plan summary</button>
+        <a class="link" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(planSummary())}">Share on WhatsApp</a> · ${win.itinerary ? "" : `<a class="link" target="_blank" rel="noopener noreferrer" href="${calendarLink(win)}">Add to Google Calendar</a>`}<p class="hint" style="margin:0">Reservations or payments still need to be arranged separately. Prices and travel times are estimates, so check opening hours before you go.</p>
+      </section>
+      <section class="card" aria-labelledby="resh">
+        <h2 id="resh">Final votes</h2>
+        <ul class="results">
+          ${S.options.map((o) => `<li><span>${esc(optionTitle(o))}</span><b>${o.votes} ${o.votes === 1 ? "vote" : "votes"}</b></li>`).join("")}
+        </ul>
+        ${S.confirmed.note ? `<p class="hint" style="margin-top:.7rem">${esc(S.confirmed.note)}</p>` : ""}
+      </section>
+      ${expenseSection()}`;
+          return;
+        }
+
+        if (S.status === "voting") {
+          el.innerHTML = `
+      <h2 class="compare-title">${S.round === 2 ? "Runoff vote" : S.options.length === 1 ? "Review your option" : "Compare outings"}</h2>
+      <p class="hint compare-intro">${S.round === 2 ? "Only the tied options remain. Vote again." : "Options with price evidence and budget fit come first, then fairness and shared interests. Check venue details before voting."}</p>
+      ${S.round !== 2 && S.options.length < 3 ? `<p class="caution">${esc(S.discovery?.shortlistNote || "Fewer than three options met the known group constraints.")}</p>` : ""}
+      <div class="comparison" style="--count:${S.options.length}">${S.options.map((o) => comparisonCard(o, S.you.vote)).join("")}</div>`;
+          return;
+        }
+
+        // collecting
+        if (S.lastResult) {
+          const isOrg = S.you.isOrganiser;
+          const askers = S.slotRequests || [];
+          el.innerHTML = `
+      <section class="card warn" aria-labelledby="noopt">
+        <h2 id="noopt">No options to vote on yet</h2>
+        <p>${esc(S.lastResult.message)}</p>
+        <p class="hint">${esc({ evidence: "Check the search source notes below.", time: "Try another date or overlap of consecutive hours.", excluded: "Try other activity categories or keep your exclusions and broaden the search.", budget: "Try free or lower-priced activities; keep your budget unless you genuinely want to change it.", travel: "Try a nearer venue or check actual routes before revising your travel limit.", hours: "Offer a different range of time that suits the activity.", dietary: "Try venues with clear dietary information or choose a non-food activity." }[S.lastResult.dominant] || "Try a broader range of options.")}</p>
+        ${S.lastResult.detail ? `<p class="hint">${esc(S.lastResult.detail)}</p>` : ""}
+        <p>Known conflicts are excluded. Source-backed venues with unknown prices may be considered if other checks pass; unresolved travel limits cannot enter voting. You can revise your inputs${isOrg ? " or add another date for the group." : ", or ask the organiser for more time slots."}</p>
+        <button class="block" data-act="editPrefs" style="margin-bottom:.6rem">Edit my preferences</button>
+        ${
+          isOrg
+            ? `
+          ${askers.length ? `<p class="hint">${askers.map(esc).join(", ")} asked for more time slots.</p>` : ""}
+          ${
+            new Set(S.windows.map((w) => w.date)).size < 7
+              ? `<div class="date-row">
+            <input type="date" id="nwDate" aria-label="New date">
+            <button class="small" data-act="addWindow">Add date</button>
+          </div>
+          <div class="time-row"><label>From <select id="nwStart" aria-label="New date start time">${startOpts(8)}</select></label>
+            <label>Until <select id="nwEnd" aria-label="New date end time">${endOpts(23)}</select></label></div><div id="nwErr"></div>`
+              : ""
+          }`
+            : `<button class="block" data-act="askSlots" ${S.you.requestedSlots ? "disabled" : ""}>${S.you.requestedSlots ? "Request sent to the organiser" : "Ask organiser to add time slots"}</button>`
+        }
+      </section>`;
+        } else {
+          el.innerHTML = "";
+        }
+      }
+
+      // ----- live area: members list + action buttons. Safe to redraw on every poll. -----
+      function drawLive() {
+        drawGroupAvailability();
+        drawDiscovery();
+        drawExpenseLedger();
+        const total = S.members.length;
+        const voting = S.status === "voting";
+        const confirmed = S.status === "confirmed";
+        const flag = (m) => (voting ? m.voted : m.submitted);
+        const done = S.members.filter(flag).length;
+        const label = (m) =>
+          confirmed ? "Responded" : flag(m) ? (voting ? "Voted" : "Responded") : "Waiting";
+        const pct = Math.round((done / total) * 100);
+        const noun = voting ? "voted" : "responded";
+        document.getElementById("members").innerHTML = `
+    ${
+      confirmed
+        ? ""
+        : `<div class="progress">${done}<small> of ${total} ${noun}</small></div>
+    <div class="bar" role="progressbar" aria-valuenow="${done}" aria-valuemin="0" aria-valuemax="${total}"><i style="width:${pct}%"></i></div>`
+    }
+    <ul class="members">
+      ${S.members
+        .map(
+          (m) => `
+        <li><span>${esc(m.name)}${m.isOrganiser ? '<span class="tag">organiser</span>' : ""}</span>
+        <span class="status ${confirmed || flag(m) ? "done" : ""}">${label(m)}</span></li>`
+        )
+        .join("")}
+    </ul>`;
+
+        const isOrg = S.you.isOrganiser;
+        const allResponded = S.members.every((m) => m.submitted);
+        const allVoted = S.members.every((m) => m.voted);
+        const waitingR = S.members.filter((m) => !m.submitted).length;
+        const waitingV = S.members.filter((m) => !m.voted).length;
+        let html = "";
+        if (S.status === "collecting") {
+          if (isOrg) {
+            const dateCount = new Set(S.windows.map((w) => w.date)).size;
+            let fmtNow = planFormat || formatFromPlan(S.plan);
+            const wantStops = S.groupPlan ? S.groupPlan.stops : 1;
+            const formatChoices = FORMATS.filter(([v]) =>
+              wantStops === 1
+                ? v === "single"
+                : v.endsWith("-" + wantStops) && (!v.startsWith("multi-") || dateCount >= wantStops)
+            );
+            if (!formatChoices.some(([v]) => v === fmtNow)) fmtNow = formatChoices[0][0];
+            const planText = S.groupPlan
+              ? `The group asked for ${wantStops === 1 ? "1 activity" : wantStops + " activities"}${S.groupPlan.meal ? ", including a meal (lunch or dinner, chosen from the outing's timing)" : ""}.${S.groupPlan.mealNote ? " " + S.groupPlan.mealNote : ""}`
+              : "";
+            html = `<div class="search-box">
+        <div class="format-pick"><label for="planFormat"><b>Outing layout</b></label>
+          ${planText ? `<p class="hint">${esc(planText)}</p>` : ""}
+          <select id="planFormat">${formatChoices.map(([v, l]) => `<option value="${v}" ${v === fmtNow ? "selected" : ""}>${l}</option>`).join("")}</select>
+          <p class="hint">${fmtNow === "single" ? "The group votes on one activity." : fmtNow.startsWith("same") ? "Each option chains activities that fit everyone's hours, budget (combined), travel and the travel time between venues." : "Each option picks one activity per day on dates when everyone is free. Prices are added up per person."}${wantStops > 1 && dateCount < wantStops ? " Offer at least as many dates as activities to unlock multi-day outings." : ""}</p></div>
+        <button class="primary block" data-act="generate" ${allResponded && !S.generating && !localBusy ? "" : "disabled"}>${S.generating || localBusy ? "Searching venues, prices and alternatives…" : "Find outings with AI"}</button>
+        <p class="hint" role="status">${allResponded ? "We’ll use the curated backup only if a search provider reaches a usage limit." : `Waiting for ${waitingR} more ${waitingR === 1 ? "response" : "responses"}.`}</p>
+        <details><summary>What gets shared with AI?</summary><p class="hint">Tavily and the AI provider (Gemini, with a second Gemini route as backup) receive the group’s interests, time of day, budget limit, number of activities, any meal, dietary needs and written notes. We keep names, starting stations and individual ratings out of the search. Avoid personal details in notes.</p></details></div>`;
+          } else if (S.you.preferences) {
+            html = `<p class="hint">${allResponded ? "Everyone has responded. Waiting for the organiser to generate options." : "Waiting for everyone to respond."}</p>`;
+          }
+        } else if (voting) {
+          if (isOrg) {
+            html = `<button class="primary block" data-act="confirm" ${allVoted ? "" : "disabled"}>Choose the winning plan</button>
+        <p class="hint">${allVoted ? "Everyone has voted." : `Waiting for ${waitingV} more ${waitingV === 1 ? "vote" : "votes"}.`}</p>`;
+          } else {
+            html = `<p class="hint">${S.you.vote ? "Vote saved. You can change it until the organiser confirms." : "Pick an option above to vote."}</p>`;
+          }
+        }
+        const actions = document.getElementById("actions");
+        const next = `<div id="actErr">${actionError ? `<div class="error" role="alert">${esc(actionError)}</div>` : ""}</div>${html}`;
+        if (actions.dataset.html !== next) {
+          actions.innerHTML = next;
+          actions.dataset.html = next;
+        }
+      }
+
+      // ----- preferences card -----
+      function drawPrefs(editing) {
+        const card = document.getElementById("prefsCard");
+        if (S.status === "confirmed") {
+          formOpen = false;
+          card.innerHTML = `<h2 id="pf">Your preferences</h2><p class="hint">The plan is confirmed, so preferences are locked.</p>`;
+          return;
+        }
+        if (S.you.preferences && !editing) {
+          formOpen = false;
+          card.innerHTML = prefsSummary();
+        } else {
+          formOpen = true;
+          card.innerHTML = prefsForm();
+          wirePrefsForm();
+        }
+      }
+
+      function prefsSummary() {
+        const p = S.you.preferences;
+        const wins = fmtAvailability(S.windows.filter((w) => p.availability.includes(w.id)));
+        const travel = TRAVEL.find((t) => t[0] === p.maxTravel)[1];
+        return `
+    <h2 id="pf">Your preferences</h2>
+    <details><summary>View saved preferences</summary><dl class="summary">
+      <dt>Budget per person</dt><dd>$${esc(p.budget)}</dd>
+      <dt>Activities wanted</dt><dd>${esc(ACTIVITY_COUNTS.find(([n]) => n === (p.activityCount || 1))?.[1] || "1 activity")}</dd>
+      <dt>Meal</dt><dd>${esc(MEAL_CHOICES.find(([v]) => v === mealChoice(p.meal))?.[1] || "No meal")}</dd>
+      ${p.otherPreferences ? `<dt>Other preferences (soft)</dt><dd>${esc(p.otherPreferences)}</dd>` : ""}
+      <dt>Available</dt><dd>${wins.map(esc).join("<br>") || "None of the proposed hours"}</dd>
+      <dt>Starting from</dt><dd>${esc(p.startArea)}, travel limit: ${esc(travel)}</dd>
+      <dt>Activities</dt><dd>${CATEGORIES.map((c) => `${cap(c)}: ${RATING_LABELS[p.ratings[c]].toLowerCase()}`).join("<br>")}</dd>
+      ${p.exclusions.length ? `<dt>Can't do</dt><dd>${p.exclusions.map(cap).join(", ")}</dd>` : ""}
+      ${(p.dietary || []).length ? `<dt>Dietary needs</dt><dd>${p.dietary.map((d) => esc(DIETARY.find(([v]) => v === d)?.[1] || d)).join(", ")}</dd>` : ""}
+    </dl></details>
+    <button class="block" data-act="editPrefs">Edit preferences</button>
+    ${S.status === "voting" ? `<p class="hint">Saving changes restarts planning for everyone: options are cleared and votes reset.</p>` : ""}`;
+      }
+
+      function drawDiscovery() {
+        const el = document.getElementById("discovery");
+        if (!el) return;
+        const d = S.discovery;
+        if (!d || d.fallback === "quota") {
+          el.innerHTML = "";
+          return;
+        }
+        const sig = JSON.stringify(d);
+        if (el.dataset.sig === sig) return;
+        el.dataset.sig = sig;
+        el.innerHTML = `<section class="card"><details ${S.lastResult ? "open" : ""}><summary>${d.mode === "web" ? "AI search sources" : "Curated activity list"}</summary>
+    <p>${esc(d.message)}</p>
+    ${d.retrievalNotes?.length ? `<p class="hint">${d.retrievalNotes.map(esc).join(" ")}</p>` : ""}
+    ${d.cached ? '<p class="hint">Reused a recent search to save API quota (15-minute cache).</p>' : ""}
+    ${d.searchedAt ? `<p class="hint">Searched: ${esc(new Date(d.searchedAt).toLocaleString("en-SG", { timeZone: "Asia/Singapore" }))} SGT</p>` : ""}
+    ${d.sources?.length ? `<details><summary>Search sources</summary><ul>${d.sources.map((s) => `<li><a class="link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title || s.url)}</a></li>`).join("")}</ul></details>` : ""}
+    </details></section>`;
+      }
+
+      function drawGroupAvailability() {
+        const box = document.getElementById("groupAvail");
+        const g = S.groupAvailability;
+        if (!box || !g) return;
+        const signature = JSON.stringify([g, S.windows]);
+        if (box.dataset.signature === signature) return;
+        box.dataset.signature = signature;
+        const scroll = box.querySelector(".gridwrap")?.scrollLeft || 0;
+        const dates = [...new Set(S.windows.map((w) => w.date))].sort();
+        const slots = [...new Set(S.windows.map((w) => w.slot))].sort();
+        const byCell = Object.fromEntries(S.windows.map((w) => [w.date + "|" + w.slot, w]));
+        box.innerHTML = `<h2>Group availability</h2>
+    <p class="hint">${g.responded} of ${g.total} members have saved availability. Counts include saved responses only; unsubmitted members are not assumed free. All times: Singapore (UTC+8).</p>
+    <p class="hint">Darker = more available. A ✓ means everyone is free. Counts are shared; individual selections are not listed. In small groups, others may still infer availability.</p>
+    <div class="gridwrap"><div class="agrid" role="table" aria-label="Available members by hour" style="grid-template-columns:auto repeat(${dates.length}, minmax(4rem, 1fr))">
+    <div role="row" style="display:contents"><div role="columnheader">Time</div>${dates.map((d) => `<div class="colh" role="columnheader">${esc(fmtDate(d))}</div>`).join("")}</div>
+    ${slots
+      .map(
+        (slot) =>
+          `<div role="row" style="display:contents"><div class="rowh" role="rowheader">${esc(slotLabel(slot))}</div>${dates
+            .map((d) => {
+              const w = byCell[d + "|" + slot];
+              if (!w) return '<div role="cell" aria-label="Not offered">—</div>';
+              const count = g.counts[w.id] || 0;
+              const all = count === g.total && g.total > 0;
+              const alpha = count ? 0.12 + (0.65 * count) / g.total : 0;
+              return `<div role="cell" tabindex="0" style="padding:.65rem .2rem;text-align:center;border:1px solid #96b5af;border-radius:6px;background:rgba(15,118,110,${alpha});color:${count / g.total >= 0.7 ? "#fff" : "#16222e"}" aria-label="${esc(fmtDate(d))}, ${esc(slotLabel(slot))}: ${count} of ${g.total} available${all ? ", everyone available" : ""}">${count}/${g.total}${all ? " ✓" : ""}</div>`;
+            })
+            .join("")}</div>`
+      )
+      .join("")}
+    </div></div>`;
+        box.querySelector(".gridwrap").scrollLeft = scroll;
+      }
+
+      function availGrid(selected) {
+        const dates = [...new Set(S.windows.map((w) => w.date))].sort();
+        const slots = [...new Set(S.windows.map((w) => w.slot))].sort();
+        const cell = {};
+        S.windows.forEach((w) => (cell[w.date + "|" + w.slot] = w.id));
+        const head = dates
+          .map((d) => {
+            const dt = new Date(d + "T00:00:00");
+            return `<div class="colh">${dt.toLocaleDateString("en-SG", { weekday: "short" })}<span>${dt.toLocaleDateString("en-SG", { day: "numeric", month: "short" })}</span></div>`;
+          })
+          .join("");
+        const rows = slots
+          .map(
+            (slot) => `
+    <div class="rowh">${slotLabel(slot)}</div>
+    ${dates
+      .map((d) => {
+        const id = cell[d + "|" + slot];
+        if (!id) return `<div class="cell empty" aria-hidden="true"></div>`;
+        const on = selected.includes(id);
+        return `<button type="button" class="cell" data-win="${id}" aria-pressed="${on}" aria-label="${esc(fmtDate(d))}, ${slot}"></button>`;
+      })
+      .join("")}`
+          )
+          .join("");
+        return `
+    <div class="gridwrap select-hours"><div class="agrid" id="agrid" style="grid-template-columns: auto repeat(${dates.length}, minmax(3.6rem, 1fr))" role="group" aria-labelledby="availLabel">
+      <div></div>${head}${rows}
+    </div></div>
+    <div class="gridtools">
+      <button type="button" class="small" data-grid="all">Select all</button>
+      <button type="button" class="small" data-grid="morning">Morning</button>
+      <button type="button" class="small" data-grid="afternoon">Afternoon</button>
+      <button type="button" class="small" data-grid="evening">Evening</button>
+      <button type="button" class="small" data-grid="none">Clear</button>
+    </div>`;
+      }
+
+      function wireGrid(form) {
+        const grid = form.querySelector("#agrid");
+        let painting = null; // true/false while dragging, null otherwise
+        const count = () => {
+          const n = grid.querySelectorAll("[aria-pressed=true]").length;
+          form.querySelector("#selectedHours").textContent = n
+            ? n + " hour" + (n === 1 ? "" : "s") + " selected"
+            : "No hours selected";
+        };
+        const setCell = (c, on) => {
+          c.setAttribute("aria-pressed", String(on));
+          count();
+        };
+        count();
+        const cellAt = (x, y) => {
+          const el = document.elementFromPoint(x, y);
+          return el && el.closest && el.closest(".cell[data-win]");
+        };
+        grid.addEventListener("pointerdown", (e) => {
+          const c = e.target.closest(".cell[data-win]");
+          if (!c) return;
+          grid.setPointerCapture?.(e.pointerId);
+          painting = c.getAttribute("aria-pressed") !== "true";
+          setCell(c, painting);
+          e.preventDefault();
+        });
+        grid.addEventListener("pointermove", (e) => {
+          if (painting === null) return;
+          const c = cellAt(e.clientX, e.clientY);
+          if (c) setCell(c, painting);
+        });
+        const stop = () => {
+          painting = null;
+        };
+        grid.addEventListener("lostpointercapture", stop);
+        grid.addEventListener("pointerup", stop);
+        grid.addEventListener("pointercancel", stop);
+        // Keyboard: Enter/Space fire a click with detail 0 (pointer clicks are handled above).
+        grid.addEventListener("click", (e) => {
+          const c = e.target.closest(".cell[data-win]");
+          if (c && e.detail === 0) setCell(c, c.getAttribute("aria-pressed") !== "true");
+        });
+        form.querySelectorAll("[data-grid]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              const hours = new Map(S.windows.map((w) => [w.id, Number(w.slot.slice(0, 2))]));
+              grid.querySelectorAll(".cell[data-win]").forEach((c) => {
+                const hour = hours.get(c.dataset.win),
+                  part = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
+                if (["all", "none", part].includes(b.dataset.grid))
+                  c.setAttribute("aria-pressed", String(b.dataset.grid !== "none"));
+              });
+              count();
+            })
+        );
+      }
+
+      function prefsForm() {
+        const p = S.you.preferences || {
+          budget: "",
+          availability: [],
+          startArea: "",
+          maxTravel: 0,
+          ratings: {},
+          exclusions: []
+        };
+        const editingExisting = !!S.you.preferences;
+        return `
+    <h2 id="pf">${editingExisting ? "Edit your preferences" : "Your preferences"}</h2>
+    ${S.status === "voting" ? '<div class="notice">Saving changes clears everyone’s votes and restarts planning.</div>' : ""}
+    <form id="pForm" novalidate>
+      <ol class="wizard-nav">${["Availability", "Budget & travel", "Interests & diet"].map((label, i) => `<li data-progress="${i}" ${i === 0 ? 'aria-current="step"' : ""}>${label}</li>`).join("")}</ol>
+      <div id="perr"></div>
+      <section data-step="0">
+      <div class="field"><span class="label" id="availLabel">When are you free?</span>
+        <p class="hint">Tap or drag to select one-hour blocks in Singapore time.</p>${availGrid(p.availability)}<p class="availability-count" id="selectedHours" aria-live="polite"></p>
+        <p class="hint">Select hours for the activity only. Leave the grid empty if no times work.</p></div>
+
+      </section>
+      <section data-step="1" hidden>
+      <div class="field"><label for="budget">Budget per person (SGD)</label>
+        <input id="budget" type="number" inputmode="decimal" min="0" max="1000" step="0.01" value="${esc(p.budget)}">
+        <p class="hint">Your firm maximum for activities and food. Transport is not included.</p></div>
+
+      <div class="field"><label for="activityCount">How many activities would you like?</label>
+        <select id="activityCount">${ACTIVITY_COUNTS.map(([v, l]) => `<option value="${v}"${v === (p.activityCount || 1) ? " selected" : ""}>${l}</option>`).join("")}</select>
+        <p class="hint">The group gets the smallest number anyone picks. The app works out how long each one lasts from your shared free time and ratings.</p></div>
+      <div class="field"><label for="meal">Should the outing include a meal?</label>
+        <select id="meal">${MEAL_CHOICES.map(([v, l]) => `<option value="${v}"${v === mealChoice(p.meal) ? " selected" : ""}>${l}</option>`).join("")}</select>
+        <p class="hint">Added as its own stop when at least half the group asks for one. The app picks lunch (11:00–14:00) or dinner (17:00–20:00) from the outing's timing and suggests a place near the activities.</p></div>
+      <div class="field"><label for="area">Where will you start from?</label>
+        <input list="stations" id="area" type="text" placeholder="Search MRT stations" autocomplete="off" value="${esc(p.startArea)}"><datalist id="stations">
+          ${AREAS.map((a) => `<option value="${esc(a)}"></option>`).join("")}
+        </datalist><p class="hint">Choose a listed station. Trip times are distance estimates.</p></div>
+
+      <div class="field"><label for="travel">Longest trip you'll take</label>
+        <select id="travel">${TRAVEL.map(([v, l]) => `<option value="${v}"${v === p.maxTravel ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+
+      </section>
+      <section data-step="2" hidden>
+      <div class="field"><span class="label">How do you feel about each activity type?</span>
+        ${CATEGORIES.map(
+          (c) => `
+          <div class="rate"><span>${c}</span>
+            <select aria-label="${cap(c)}" data-cat="${c}">
+              ${[5, 4, 3, 2, 1].map((n) => `<option value="${n}"${(p.ratings[c] || 3) === n ? " selected" : ""}>${RATING_LABELS[n]}</option>`).join("")}
+            </select></div>`
+        ).join("")}
+      </div>
+
+      <div class="field"><span class="label">Anything you can't do at all?</span>
+        <div class="checks">
+          ${CATEGORIES.map((c) => `<label class="check"><input type="checkbox" name="excl" value="${c}"${p.exclusions.includes(c) ? " checked" : ""}>${cap(c)}</label>`).join("")}
+        </div>
+        <p class="hint">A firm exclusion removes that type from the options. Use the ratings above for things you'd just rather skip.</p></div>
+
+      <div class="field"><span class="label">Dietary needs <span class="hint">Optional</span></span>
+        <div class="checks">
+          ${DIETARY.map(([v, l]) => `<label class="check"><input type="checkbox" name="diet" value="${v}"${(p.dietary || []).includes(v) ? " checked" : ""}>${l}</label>`).join("")}
+        </div>
+        <p class="hint">Applies to food outings. Confirm dietary needs and certification with the venue.</p></div>
+
+      <div class="field"><label for="otherPreferences">Anything else you'd prefer? <span class="hint">Optional</span></label>
+        <textarea id="otherPreferences" maxlength="300" rows="3" placeholder="A quiet indoor place where we can talk…">${esc(p.otherPreferences || "")}</textarea>
+        <p class="hint">Optional interests are sent to the search providers. Leave out personal details. Use the checkboxes for firm limits.</p></div>
+      <p class="hint privacy-note">We share group limits, dietary needs, interests and written notes with search providers. Your starting station and individual ratings stay in GroupPlan.</p>
+      </section>
+      <div class="wizard-actions">
+        <button type="button" id="prevStep" hidden>Back</button>
+        <button class="primary" type="button" id="nextStep">Next</button>
+        <button class="primary" type="submit" id="savePrefs" hidden>Save preferences</button>
+      </div>
+      ${editingExisting ? `<button type="button" class="block" data-act="cancelEdit" style="margin-top:.6rem">Cancel</button>` : ""}
+    </form>`;
+      }
+
+      function wirePrefsForm() {
+        const form = document.getElementById("pForm");
+        wireGrid(form);
+        let page = 0;
+        const prev = form.querySelector("#prevStep"),
+          next = form.querySelector("#nextStep"),
+          save = form.querySelector("#savePrefs");
+        const go = (i) => {
+          page = i;
+          showError(form.querySelector("#perr"), "");
+          form
+            .querySelectorAll("[data-step]")
+            .forEach((panel) => (panel.hidden = Number(panel.dataset.step) !== i));
+          form.querySelectorAll("[data-progress]").forEach((label) => {
+            if (Number(label.dataset.progress) === i) label.setAttribute("aria-current", "step");
+            else label.removeAttribute("aria-current");
+          });
+          prev.hidden = i === 0;
+          next.hidden = i === 2;
+          save.hidden = i !== 2;
+          document.getElementById("pf").scrollIntoView({ block: "start" });
+          const focus = form.querySelector(
+            '[data-step="' +
+              i +
+              '"] input, [data-step="' +
+              i +
+              '"] select, [data-step="' +
+              i +
+              '"] button'
+          );
+          focus?.focus({ preventScroll: true });
+        };
+        const advance = () => {
+          if (page === 1) {
+            const budget = form.querySelector("#budget"),
+              area = form.querySelector("#area");
+            const station = AREAS.find((a) => a.toLowerCase() === area.value.trim().toLowerCase());
+            if (!budget.value.trim() || !budget.checkValidity()) {
+              showError(
+                form.querySelector("#perr"),
+                "Enter a budget from S$0 to S$1,000 with up to two decimal places."
+              );
+              budget.focus();
+              return;
+            }
+            if (!station) {
+              showError(form.querySelector("#perr"), "Choose a starting station from the list.");
+              area.focus();
+              return;
+            }
+            area.value = station;
+          }
+          if (page < 2) go(page + 1);
+        };
+        prev.onclick = () => go(Math.max(0, page - 1));
+        next.onclick = advance;
+        form.onsubmit = async (e) => {
+          e.preventDefault();
+          if (page < 2) {
+            advance();
+            return;
+          }
+          const err = document.getElementById("perr");
+          const btn = form.querySelector("button[type=submit]");
+          showError(err, "");
+          const ratings = {};
+          form.querySelectorAll("[data-cat]").forEach((x) => (ratings[x.dataset.cat] = +x.value));
+          const prefs = {
+            budget: document.getElementById("budget").value,
+            availability: [...form.querySelectorAll(".cell[aria-pressed=true]")].map(
+              (c) => c.dataset.win
+            ),
+            startArea: document.getElementById("area").value,
+            maxTravel: +document.getElementById("travel").value,
+            activityCount: +document.getElementById("activityCount").value,
+            meal: document.getElementById("meal").value,
+            otherPreferences: document.getElementById("otherPreferences").value.trim(),
+            ratings,
+            exclusions: [...form.querySelectorAll("[name=excl]:checked")].map((c) => c.value),
+            dietary: [...form.querySelectorAll("[name=diet]:checked")].map((c) => c.value)
+          };
+          if (prefs.budget === "") return showError(err, "Enter your budget per person.");
+          btn.disabled = true;
+          try {
+            S = await api("PUT", `/api/outings/${CODE}/preferences`, {
+              memberId: meId(),
+              preferences: prefs
+            });
+            formOpen = false;
+            draw();
+            document.getElementById("actions")?.scrollIntoView({ block: "center" });
+            toast("Preferences saved");
+          } catch (ex) {
+            showError(err, ex.message);
+            btn.disabled = false;
+            err.scrollIntoView({ block: "center" });
+          }
+        };
+      }
+
+      // ----- button actions (event delegation, so redraws never lose handlers) -----
+      app.addEventListener("change", (e) => {
+        if (e.target && e.target.id === "planFormat") planFormat = e.target.value;
+      });
+
+      async function act(name, body) {
+        const code = CODE;
+        actionError = "";
+        localBusy = true;
+        drawLive();
+        try {
+          const updated = await api(
+            name === "vote" ? "PUT" : "POST",
+            `/api/outings/${code}/${name}`,
+            { memberId: meId(), ...body }
+          );
+          if (CODE !== code) return;
+          S = updated;
+          formOpen = false;
+          localBusy = false;
+          draw();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (ex) {
+          if (CODE === code) {
+            actionError = ex.message;
+            localBusy = false;
+            try {
+              S = await fetchOuting();
+            } catch {}
+            drawLive();
+            document.getElementById("actErr")?.scrollIntoView({ block: "center" });
+          }
+        } finally {
+          localBusy = false;
+        }
+      }
+
+      app.addEventListener("click", async (e) => {
+        const b = e.target.closest("[data-act]");
+        if (!b || b.disabled) return;
+        const a = b.dataset.act;
+        if (a === "copy") return copy(b.dataset.link);
+        if (a === "copyPlan") return copy(planSummary());
+        if (a === "copyExpenses") return copy(expenseSummary());
+        if (a === "deleteExpense") {
+          if (!window.confirm("Remove this expense from the group ledger?")) return;
+          const code = CODE;
+          b.disabled = true;
+          try {
+            const updated = await api("DELETE", `/api/outings/${code}/expenses/${b.dataset.id}`, {
+              memberId: meId()
+            });
+            if (CODE === code) {
+              S = updated;
+              drawExpenseLedger();
+              toast("Expense removed");
+            }
+          } catch (ex) {
+            toast(ex.message);
+            b.disabled = false;
+          }
+          return;
+        }
+        if (a === "editPrefs") {
+          drawPrefs(true);
+          document.getElementById("prefsCard").scrollIntoView({ block: "start" });
+          return;
+        }
+        if (a === "cancelEdit") return draw();
+        if (a === "generate") {
+          if (formOpen) {
+            toast("Save or cancel your edits first.");
+            return;
+          }
+          b.disabled = true;
+          return act("generate", {
+            mode: "web",
+            ...formatToBody((document.getElementById("planFormat") || {}).value || "single")
+          });
+        }
+        if (a === "confirm") {
+          b.disabled = true;
+          return act("confirm");
+        }
+        if (a === "vote") {
+          if (localBusy) return;
+          localBusy = true;
+          try {
+            S = await api("PUT", `/api/outings/${CODE}/vote`, {
+              memberId: meId(),
+              optionId: b.dataset.opt
+            });
+            const y = window.scrollY;
+            draw();
+            window.scrollTo(0, y);
+          } catch (ex) {
+            toast(ex.message);
+          } finally {
+            localBusy = false;
+          }
+          return;
+        }
+        if (a === "addWindow") {
+          const date = document.getElementById("nwDate").value;
+          const err = document.getElementById("nwErr");
+          if (!date) return showError(err, "Pick a date to add.");
+          const from = Number(document.getElementById("nwStart").value),
+            to = Number(document.getElementById("nwEnd").value);
+          if (to <= from) return showError(err, "The end time must be later than the start time.");
+          try {
+            S = await api("POST", `/api/outings/${CODE}/windows`, {
+              memberId: meId(),
+              date,
+              slots: hoursToSlots(from, to)
+            });
+            draw();
+          } catch (ex) {
+            showError(err, ex.message);
+          }
+          return;
+        }
+        if (a === "askSlots") {
+          try {
+            S = await api("POST", `/api/outings/${CODE}/request-slots`, { memberId: meId() });
+            draw();
+            toast("Request sent");
+          } catch (ex) {
+            toast(ex.message);
+          }
+        }
+      });
+      window.addEventListener("hashchange", route);
+      route();
+    </script>
+  </body>
+</html>

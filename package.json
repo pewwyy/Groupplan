@@ -1,0 +1,33 @@
+{
+  "name": "groupplan",
+  "version": "1.0.0",
+  "description": "Plan group outings in Singapore: private preferences, hard limits first, source-backed results and meal planning by timing and location.",
+  "keywords": [
+    "group-planning",
+    "outings",
+    "singapore",
+    "gemini",
+    "tavily",
+    "itinerary",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "author": "GroupPlan Team",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR-USERNAME/groupplan.git"
+  },
+  "homepage": "https://github.com/YOUR-USERNAME/groupplan#readme",
+  "bugs": {
+    "url": "https://github.com/YOUR-USERNAME/groupplan/issues"
+  },
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js",
+    "format": "npx prettier@3 --write ."
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

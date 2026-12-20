@@ -1,0 +1,525 @@
+[
+  {
+    "id": "a1",
+    "name": "Hawker meal at Newton Food Centre",
+    "category": "food",
+    "area": "Newton",
+    "lat": 1.3118,
+    "lng": 103.8394,
+    "cost": 12,
+    "slots": [
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 75,
+    "dietKind": "mixed"
+  },
+  {
+    "id": "a2",
+    "name": "Satay street at Lau Pa Sat",
+    "category": "food",
+    "area": "Raffles Place",
+    "lat": 1.2806,
+    "lng": 103.8503,
+    "cost": 15,
+    "slots": [
+      "Evening"
+    ],
+    "durationMin": 75,
+    "dietKind": "mixed"
+  },
+  {
+    "id": "a3",
+    "name": "Chinatown Complex Food Centre",
+    "category": "food",
+    "area": "Chinatown",
+    "lat": 1.2829,
+    "lng": 103.8438,
+    "cost": 10,
+    "slots": [
+      "Morning",
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 75,
+    "dietKind": "mixed"
+  },
+  {
+    "id": "a4",
+    "name": "Old Airport Road Food Centre",
+    "category": "food",
+    "area": "Dunman",
+    "lat": 1.3083,
+    "lng": 103.8858,
+    "cost": 10,
+    "slots": [
+      "Morning",
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 75,
+    "dietKind": "mixed"
+  },
+  {
+    "id": "a5",
+    "name": "Caf\u00e9 hop along Haji Lane",
+    "category": "food",
+    "area": "Kampong Glam",
+    "lat": 1.3008,
+    "lng": 103.859,
+    "cost": 20,
+    "slots": [
+      "Morning",
+      "Afternoon"
+    ],
+    "durationMin": 120,
+    "dietKind": "mixed"
+  },
+  {
+    "id": "a6",
+    "name": "Tiong Bahru Market and bakeries",
+    "category": "food",
+    "area": "Tiong Bahru",
+    "lat": 1.2848,
+    "lng": 103.8326,
+    "cost": 10,
+    "slots": [
+      "Morning"
+    ],
+    "durationMin": 75,
+    "dietKind": "mixed"
+  },
+  {
+    "id": "a7",
+    "name": "Dessert crawl in Orchard",
+    "category": "food",
+    "area": "Orchard",
+    "lat": 1.304,
+    "lng": 103.8318,
+    "cost": 15,
+    "slots": [
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 90,
+    "dietKind": "mixed"
+  },
+  {
+    "id": "a8",
+    "name": "Gardens by the Bay outdoor gardens",
+    "category": "outdoors",
+    "area": "Marina Bay",
+    "lat": 1.2816,
+    "lng": 103.8636,
+    "cost": 0,
+    "slots": [
+      "Morning",
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 120,
+    "priceStatus": "free",
+    "priceSourceUrl": "https://www.gardensbythebay.com.sg/en/things-to-do/attractions/supertree-grove.html",
+    "priceCheckedOn": "2026-12-19",
+    "priceNote": "Official page lists \"Free admission\" for Supertree Grove. Paid attractions such as the domes cost extra.",
+    "openHours": {
+      "open": 5,
+      "close": 26
+    },
+    "hoursSourceUrl": "https://www.gardensbythebay.com.sg/en/plan-your-visit/hours-admission.html"
+  },
+  {
+    "id": "a9",
+    "name": "Cycling along East Coast Park",
+    "category": "outdoors",
+    "area": "East Coast",
+    "lat": 1.301,
+    "lng": 103.912,
+    "cost": 12,
+    "slots": [
+      "Morning",
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 120
+  },
+  {
+    "id": "a10",
+    "name": "Singapore Botanic Gardens stroll",
+    "category": "outdoors",
+    "area": "Botanic Gardens",
+    "lat": 1.3138,
+    "lng": 103.8159,
+    "cost": 0,
+    "slots": [
+      "Morning",
+      "Afternoon"
+    ],
+    "durationMin": 90,
+    "priceStatus": "free",
+    "priceSourceUrl": "https://sbg.nparks.gov.sg/visit/general-info/",
+    "priceCheckedOn": "2026-12-19",
+    "priceNote": "NParks: the Gardens are free entry for everyone, every day. Only the National Orchid Garden charges.",
+    "openHours": {
+      "open": 5,
+      "close": 24
+    },
+    "hoursSourceUrl": "https://sbg.nparks.gov.sg/visit/general-info/"
+  },
+  {
+    "id": "a11",
+    "name": "MacRitchie TreeTop Walk",
+    "category": "outdoors",
+    "area": "MacRitchie",
+    "lat": 1.3447,
+    "lng": 103.8223,
+    "cost": 0,
+    "slots": [
+      "Morning",
+      "Afternoon"
+    ],
+    "durationMin": 150,
+    "openHours": {
+      "open": 9,
+      "close": 17
+    },
+    "hoursSourceUrl": "https://www.nparks.gov.sg/visit/parks/central-catchment-nature-reserve/activities/hiking-nature-walk",
+    "closedDays": [
+      1
+    ]
+  },
+  {
+    "id": "a12",
+    "name": "Southern Ridges and Henderson Waves",
+    "category": "outdoors",
+    "area": "Telok Blangah",
+    "lat": 1.2736,
+    "lng": 103.803,
+    "cost": 0,
+    "slots": [
+      "Morning",
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 150
+  },
+  {
+    "id": "a13",
+    "name": "Coney Island Park",
+    "category": "outdoors",
+    "area": "Punggol",
+    "lat": 1.4113,
+    "lng": 103.921,
+    "cost": 0,
+    "slots": [
+      "Morning",
+      "Afternoon"
+    ],
+    "durationMin": 120,
+    "openHours": {
+      "open": 7,
+      "close": 19
+    },
+    "hoursSourceUrl": "https://www.nparks.gov.sg/visit/parks/park-detail/coney-island-park"
+  },
+  {
+    "id": "a14",
+    "name": "Sentosa beach afternoon",
+    "category": "outdoors",
+    "area": "Sentosa",
+    "lat": 1.2494,
+    "lng": 103.8303,
+    "cost": 8,
+    "slots": [
+      "Morning",
+      "Afternoon"
+    ],
+    "durationMin": 180
+  },
+  {
+    "id": "a15",
+    "name": "Jewel Changi Canopy Park",
+    "category": "outdoors",
+    "area": "Changi Airport",
+    "lat": 1.3603,
+    "lng": 103.9894,
+    "cost": 8,
+    "slots": [
+      "Morning",
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 120,
+    "priceStatus": "verified",
+    "priceSourceUrl": "https://www.jewelchangiairport.com/en/attractions/canopy-park.html",
+    "priceCheckedOn": "2026-12-19",
+    "priceNote": "Official page: Canopy Park standard rate SGD 8 for adult or child. Singapore residents pay less. Attractions inside cost extra.",
+    "openHours": {
+      "open": 10,
+      "close": 21
+    },
+    "hoursSourceUrl": "https://www.jewelchangiairport.com/en/attractions/canopy-park.html"
+  },
+  {
+    "id": "a16",
+    "name": "Bowling session",
+    "category": "games",
+    "area": "Tampines",
+    "lat": 1.3525,
+    "lng": 103.9453,
+    "cost": 12,
+    "slots": [
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 90
+  },
+  {
+    "id": "a17",
+    "name": "Escape room",
+    "category": "games",
+    "area": "Bugis",
+    "lat": 1.3,
+    "lng": 103.856,
+    "cost": 28,
+    "slots": [
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 75
+  },
+  {
+    "id": "a18",
+    "name": "Board game caf\u00e9",
+    "category": "games",
+    "area": "Bugis",
+    "lat": 1.2998,
+    "lng": 103.8565,
+    "cost": 10,
+    "slots": [
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 120
+  },
+  {
+    "id": "a19",
+    "name": "Karaoke room",
+    "category": "games",
+    "area": "Orchard",
+    "lat": 1.304,
+    "lng": 103.8318,
+    "cost": 15,
+    "slots": [
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 120
+  },
+  {
+    "id": "a20",
+    "name": "Laser tag",
+    "category": "games",
+    "area": "Yishun",
+    "lat": 1.4294,
+    "lng": 103.835,
+    "cost": 25,
+    "slots": [
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 60
+  },
+  {
+    "id": "a21",
+    "name": "Arcade and mini golf",
+    "category": "games",
+    "area": "Jurong East",
+    "lat": 1.3332,
+    "lng": 103.7423,
+    "cost": 15,
+    "slots": [
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 90
+  },
+  {
+    "id": "a22",
+    "name": "National Gallery Singapore",
+    "category": "arts",
+    "area": "City Hall",
+    "lat": 1.2905,
+    "lng": 103.8515,
+    "cost": 20,
+    "slots": [
+      "Morning",
+      "Afternoon"
+    ],
+    "durationMin": 120,
+    "priceStatus": "verified",
+    "priceSourceUrl": "https://www.nationalgallery.sg/sg/en/visit/visitor-information.html",
+    "priceCheckedOn": "2026-12-19",
+    "priceNote": "Official page: General Admission $20 standard rate; free for Singaporeans and PRs. Special exhibitions cost extra.",
+    "openHours": {
+      "open": 10,
+      "close": 19
+    },
+    "hoursSourceUrl": "https://www.nationalgallery.sg/sg/en/visit/visitor-information.html"
+  },
+  {
+    "id": "a23",
+    "name": "ArtScience Museum",
+    "category": "arts",
+    "area": "Marina Bay",
+    "lat": 1.2863,
+    "lng": 103.8593,
+    "cost": 25,
+    "slots": [
+      "Morning",
+      "Afternoon"
+    ],
+    "durationMin": 120,
+    "priceStatus": "estimated",
+    "priceSourceUrl": "https://www.marinabaysands.com/museum/ticket/search.html",
+    "priceCheckedOn": "2026-12-19",
+    "priceNote": "Official page shows exhibition tickets from S$22 (non-peak) to S$39 (peak) depending on the exhibition and day. The listed figure is an approximation.",
+    "openHours": {
+      "open": 9,
+      "close": 18
+    },
+    "hoursSourceUrl": "https://www.marinabaysands.com/museum/ticket/search.html"
+  },
+  {
+    "id": "a24",
+    "name": "National Museum of Singapore",
+    "category": "arts",
+    "area": "Bras Basah",
+    "lat": 1.2966,
+    "lng": 103.8485,
+    "cost": 18,
+    "slots": [
+      "Morning",
+      "Afternoon"
+    ],
+    "durationMin": 90
+  },
+  {
+    "id": "a25",
+    "name": "Pottery workshop",
+    "category": "arts",
+    "area": "Kampong Glam",
+    "lat": 1.301,
+    "lng": 103.859,
+    "cost": 55,
+    "slots": [
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 120
+  },
+  {
+    "id": "a26",
+    "name": "Esplanade waterfront and free performances",
+    "category": "arts",
+    "area": "Esplanade",
+    "lat": 1.2897,
+    "lng": 103.8554,
+    "cost": 0,
+    "slots": [
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 90,
+    "priceStatus": "free",
+    "priceSourceUrl": "https://www.esplanade.com/visit/explore-and-discover/free-concerts-singapore",
+    "priceCheckedOn": "2026-12-19",
+    "priceNote": "Official page: free performances at the Concourse and Outdoor Theatre need no booking. Some free indoor events need registration."
+  },
+  {
+    "id": "a27",
+    "name": "Gillman Barracks gallery walk",
+    "category": "arts",
+    "area": "Gillman Barracks",
+    "lat": 1.2786,
+    "lng": 103.8049,
+    "cost": 0,
+    "slots": [
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 90
+  },
+  {
+    "id": "a28",
+    "name": "Indoor climbing session",
+    "category": "sports",
+    "area": "Kallang",
+    "lat": 1.304,
+    "lng": 103.87,
+    "cost": 25,
+    "slots": [
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 120
+  },
+  {
+    "id": "a29",
+    "name": "Badminton at a community court",
+    "category": "sports",
+    "area": "Toa Payoh",
+    "lat": 1.3327,
+    "lng": 103.847,
+    "cost": 6,
+    "slots": [
+      "Morning",
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 90
+  },
+  {
+    "id": "a30",
+    "name": "Kayaking at East Coast Lagoon",
+    "category": "sports",
+    "area": "East Coast",
+    "lat": 1.303,
+    "lng": 103.93,
+    "cost": 30,
+    "slots": [
+      "Morning",
+      "Afternoon"
+    ],
+    "durationMin": 120
+  },
+  {
+    "id": "a31",
+    "name": "Swim at a public pool",
+    "category": "sports",
+    "area": "Toa Payoh",
+    "lat": 1.3335,
+    "lng": 103.8486,
+    "cost": 2,
+    "slots": [
+      "Morning",
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 90
+  },
+  {
+    "id": "a32",
+    "name": "Ice skating",
+    "category": "sports",
+    "area": "Jurong East",
+    "lat": 1.3333,
+    "lng": 103.74,
+    "cost": 20,
+    "slots": [
+      "Afternoon",
+      "Evening"
+    ],
+    "durationMin": 90
+  }
+]
