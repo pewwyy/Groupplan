@@ -112,7 +112,7 @@ Gemini reads retrieved web pages and returns structured data (price range with a
 
 ## Team
 
-Built by **YOUR TEAM NAME**: Chintala Jaasmitha Lakshmi, Ravi Rashmi Priscilla,Gnanasubramanian Subbulakshmi and, Ang Zi Xuen.
+Built by GroupPlan: Chintala Jaasmitha Lakshmi, Ravi Rashmi Priscilla,Gnanasubramanian Subbulakshmi and, Ang Zi Xuen.
 
 ## License
 
