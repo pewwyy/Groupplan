@@ -6,7 +6,7 @@
 
 **Plan a group outing in Singapore that everyone can actually say yes to.** Each person privately shares their free hours, budget, dietary needs and tastes; GroupPlan finds activities that satisfy everyone's hard limits first, then ranks what is left by fairness.
 
-**Live app:** https://groupplan-lxdz.onrender.com/
+**Live app:** https://groupplan-lxdz.onrender.com/ · **Demo video:** [Watch on Google Drive](https://drive.google.com/file/d/1-TE62FCSIecqrJjU6uoEnSxFQYFLzGFY/view?usp=drive_link)
 
 > The app runs on a free Render instance, so the first load after a quiet period can take up to a minute.
 
