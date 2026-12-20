@@ -6,6 +6,10 @@
 
 **Plan a group outing in Singapore that everyone can actually say yes to.** Each person privately shares their free hours, budget, dietary needs and tastes; GroupPlan finds activities that satisfy everyone's hard limits first, then ranks what is left by fairness.
 
+**Live app:** https://groupplan-lxdz.onrender.com/
+
+> The app runs on a free Render instance, so the first load after a quiet period can take up to a minute.
+
 ## The problem
 
 Group chats are bad at planning. Someone is broke, someone is vegetarian, someone lives an hour away, and the loudest voice wins. GroupPlan collects constraints privately, so nobody has to announce their budget in front of friends, and then does the maths.
@@ -48,7 +52,9 @@ Members ──► private preferences + hourly availability
 
 ## Quick start
 
-Requires Node.js 22 or newer. No `npm install` needed.
+Try it without installing anything: https://groupplan-lxdz.onrender.com/
+
+To run it locally, you need Node.js 22 or newer. No `npm install` needed.
 
 ```sh
 git clone https://github.com/pewwyy/Groupplan.git
@@ -112,7 +118,7 @@ Gemini reads retrieved web pages and returns structured data (price range with a
 
 ## Team
 
-Built by GroupPlan: Chintala Jaasmitha Lakshmi, Ravi Rashmi Priscilla,Gnanasubramanian Subbulakshmi and, Ang Zi Xuen.
+Built by **GroupPlan Team**: Chintala Jaasmitha Lakshmi, Ravi Rashmi Priscilla, Gnanasubramanian Subbulakshmi and Ang Zi Xuen.
 
 ## License
 
