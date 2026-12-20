@@ -1,13 +1,10 @@
 # GroupPlan
 
-[![CI](https://github.com/YOUR-USERNAME/groupplan/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR-USERNAME/groupplan/actions/workflows/ci.yml)
+[![CI](https://github.com/pewwyy/Groupplan/actions/workflows/ci.yml/badge.svg)](https://github.com/pewwyy/Groupplan/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Node 22+](https://img.shields.io/badge/node-%3E%3D22-brightgreen)
 
 **Plan a group outing in Singapore that everyone can actually say yes to.** Each person privately shares their free hours, budget, dietary needs and tastes; GroupPlan finds activities that satisfy everyone's hard limits first, then ranks what is left by fairness.
-
-> **Demo:** [video link](#) · **Live app:** [link](#) · ![screenshot](docs/screenshot.png)
-> _(Replace these with your demo video, deployed URL and a screenshot saved as `docs/screenshot.png`.)_
 
 ## The problem
 
@@ -54,8 +51,8 @@ Members ──► private preferences + hourly availability
 Requires Node.js 22 or newer. No `npm install` needed.
 
 ```sh
-git clone https://github.com/YOUR-USERNAME/groupplan.git
-cd groupplan
+git clone https://github.com/pewwyy/Groupplan.git
+cd Groupplan
 cp .env.example .env     # add your own API keys
 npm test                 # 87 offline tests, no network or API keys needed
 npm start                # http://localhost:3000
@@ -115,7 +112,7 @@ Gemini reads retrieved web pages and returns structured data (price range with a
 
 ## Team
 
-Built by **YOUR TEAM NAME**: Member One, Member Two, Member Three.
+Built by **YOUR TEAM NAME**: Chintala Jaasmitha Lakshmi, Ravi Rashmi Priscilla,Gnanasubramanian Subbulakshmi and, Ang Zi Xuen.
 
 ## License
 
